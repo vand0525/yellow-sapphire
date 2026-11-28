@@ -1,12 +1,10 @@
 
-main{
+.root{
     margin-bottom: var(--space-10);
-    margin-top: 100px;
 }
 
 
 /* Testimonials Header =============================================== */
-
 .TestimonialHeader{
     margin-top: var(--space-5);
 }
@@ -53,12 +51,16 @@ main{
         color: var(--color-on-primary);
     }
 
+    .active{
+        background-color: var(--color-secondary);
+        color: var(--color-on-primary);
+    }
+
 
 /* Testimonials cards -------------------------------------------------- */
 
-.testimonialsContent{
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+.testimonialsContainer{
+    align-items: stretch;
     gap: var(--space-5);
     margin: var(--space-6) 0;
 }
@@ -72,10 +74,8 @@ main{
         border-radius: var(--space-1);
         background-color: var(--color-on-primary);
         box-shadow: var(--shadow-md);
-        transition: var(--transition-fast);
-        text-decoration: none;
         color: var(--color-on-surface);
-        min-width: 0;
+        margin: var(--space-5);
     }
 
         .testimonialServiceType{
@@ -98,14 +98,15 @@ main{
             min-width: 0;
         }
 
-    .testimonialContent{
-        display: flex;
-        align-items: flex-start;
-        flex-direction: column;
-        flex: 1;
-        gap: var(--space-4);
-        min-width: 0;
-    }
+        .testimonialContent{
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: var(--space-4);
+            min-width: 0;
+        }
 
         .testimonialtitle{
             font-family: var(--font-display);
@@ -141,7 +142,7 @@ main{
         display: flex;
         flex-direction: column;
         gap: var(--space-2);
-        margin-top: auto;
+
         min-width: 0;
     }
 
@@ -174,83 +175,4 @@ main{
             max-width: 100%;
             overflow-wrap: anywhere;
             box-sizing: border-box;
-        }
-
-
-/* See More Testimonials ------------------------------------------------ */
-
-.seeMoreTestimonies{
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-6);
-    border: var(--space-1p) solid var(--color-secondary);
-    border-radius: var(--space-2);
-    padding: var(--space-3);
-    box-shadow: var(--shadow-md);
-    transition: var(--transition-normal);
-    text-decoration: none;
-    color: var(--color-secondary);
-    font-size: var(--text-body-large-size);
-}
-
-    .seeMoreTestimonies:active{
-        scale: var(--scale-active);
-    }
-
-
-/* Pagination ---------------------------------------------------------- */
-
-.moreTestimonialsBtnContrainer{
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-}
-
-    .previousTestimonies{
-        border: var(--space-1p) solid var(--color-outline);
-        border-radius: var(--radius-sm);
-        padding: var(--space-3) var(--space-4);
-        font-size: var(--text-body-size);
-        color: var(--color-outline);
-        background-color: transparent;
-        cursor: pointer;
-        box-shadow: var(--shadow-sm);
-        transition: var(--transition-normal);
-        flex: 1;
-        min-width: 0;
-    }
-
-        .previousTestimonies:active{
-            scale: var(--scale-active);
-            box-shadow: var(--shadow-md);
-            background-color: var(--color-outline);
-            color: var(--color-on-primary);
-        }
-
-    .nextTestimonies{
-        border: var(--space-1p) solid var(--color-secondary);
-        border-radius: var(--radius-sm);
-        padding: var(--space-3) var(--space-4);
-        font-size: var(--text-body-size);
-        color: var(--color-secondary);
-        background-color: transparent;
-        cursor: pointer;
-        box-shadow: var(--shadow-sm);
-        transition: var(--transition-normal);
-        flex: 1;
-        min-width: 0;
-    }
-
-        .nextTestimonies:active{
-            scale: var(--scale-active);
-            box-shadow: var(--shadow-md);
-            background-color: var(--color-secondary);
-            color: var(--color-on-primary);
-        }
-
-        .previousTestimonies:disabled,
-        .nextTestimonies:disabled{
-            opacity: 0.4;
-            cursor: not-allowed;
         }

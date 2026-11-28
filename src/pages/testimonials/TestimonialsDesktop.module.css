@@ -50,6 +50,11 @@ main{
         box-shadow: var(--shadow-md);
     }
 
+    .active{
+        background-color: var(--color-secondary);
+        color: var(--color-on-primary);
+    }
+
 
     /* Testimonials cards -------------------------------------------------- */
     .testimonialsContent{

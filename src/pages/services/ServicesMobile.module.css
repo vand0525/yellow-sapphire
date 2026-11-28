@@ -7,7 +7,7 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    margin-top: 120px;
+    
 }
 
 
@@ -74,6 +74,7 @@
     flex-direction: column;
     gap: var(--space-8);
     margin-bottom: var(--space-12);
+    margin-inline: calc(-1 * var(--space-gutter));
 }
 
 .major-service-card {
@@ -200,10 +201,9 @@
     margin-top: var(--space-5);
     transition: var(--transition-fast);
 }
-
-
-
 /* ================================================================================= */
+
+
 
 
 /* MINOR Services titles ========================================================== */
@@ -229,8 +229,8 @@
     height: var(--space-1);
     min-width: 0;
 }
-
 /* ================================================================================ */
+
 
 
 /* Minor Services ================================================================== */
@@ -240,18 +240,12 @@
     gap: var(--space-8);
     padding-inline: var(--space-5);
     scroll-padding-inline: var(--space-5);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
 }
 
 .minor-service-card {
     display: flex;
-    flex: 0 0 100%;
     flex-direction: column;
     position: relative;
-    scroll-snap-align: start;
-    box-sizing: border-box;
     margin-bottom: var(--space-10);
     background-color: var(--color-on-primary);
     border: 1px solid var(--color-outline);
@@ -260,7 +254,6 @@
     overflow: hidden;
     box-shadow: var(--shadow-md);
     transition: var(--transition-normal);
-    min-width: 0;
 }
 
 
@@ -269,33 +262,6 @@
     scale: var(--scale-active);
 }
 
-/* Carousel --------------------------------- */
-.carousel-section {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    gap: var(--space-8);
-}
-
-.dot,
-.activeDot {
-    width: var(--space-3);
-    height: var(--space-3);
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    transition: var(--transition-fast);
-}
-
-.dot {
-    background-color: var(--color-outline);
-}
-
-.activeDot {
-    background-color: var(--color-primary);
-}
-/* -------------------------------------- --- */
 
 .minor-service-accent {
     background-color: var(--color-outline);
