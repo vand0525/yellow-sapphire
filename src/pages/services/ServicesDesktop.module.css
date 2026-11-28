@@ -2,7 +2,6 @@
 
 .services-page {
     background-color: var(--color-background);
-    padding: var(--space-section);
     font-family: var(--font-body);
 }
 
@@ -46,7 +45,9 @@
 
 .services-intro p {
     color: var(--color-secondary);
-    font-size: var(--text-body-size);
+    border-left: var(--space-1) solid var(--color-primary);
+    padding-left: var(--space-3);
+    font-size: var(--text-body-xl-size);
     line-height: var(--text-body-line);
 }
 
@@ -263,8 +264,7 @@
                 }
 /* ================================================================================= */
 
-
-/* Responsive adjustments */
+/* Responsive adjustments ---------------------------------------------------------- */
 @media (max-width: 850px) {
     .major-service-card{
         display: flex;
@@ -279,3 +279,4 @@
         object-fit: contain;
     }
 }
+

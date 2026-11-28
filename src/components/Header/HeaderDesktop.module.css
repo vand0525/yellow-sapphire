@@ -36,7 +36,7 @@
     .pages-nav > a{
         text-decoration: none;
         color: var(--color-secondary);
-        font-size: var(--text-headline-medium-size);
+        font-size: var(--text-headline-small-size);
         font-family: var(--font-body);
         line-height: var(--text-headline-medium-line);
         padding: var(--space-4) var(--space-5);
@@ -59,7 +59,7 @@
         padding: var(--space-6) var(--space-6);
         color: var(--color-on-primary);
         font-family: var(--font-body);
-        font-size: var(--text-headline-small-size);
+        font-size: var(--text-body-xl-size);
         font-weight: 700;
         background-color: var(--color-primary);
         border: none;
@@ -80,3 +80,5 @@
         .booking-icon{
             margin-left: var(--space-4);
         }
+
+

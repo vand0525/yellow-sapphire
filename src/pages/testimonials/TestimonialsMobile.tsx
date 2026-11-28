@@ -1,7 +1,9 @@
 import styles from './TestimonialsMobile.module.css';
+import carouselStyles  from '../../styles/Carousel.module.css';
 import { useState } from 'react';
 import type { Testimonial} from '../../lib/testimonials';
 import { Icon } from '../../components/Icon/Icon'
+import { useCarousel } from '../../hooks/useCarousel';
 
 type Props = {
   testimonials: Testimonial[]
@@ -10,7 +12,15 @@ type Props = {
 export function TestimonialsMobile({testimonials} : Props){
 
   const [selectedService, setSelectedService] = useState<string>('All');
-  const [currentPage, setCurrentPage] = useState(1);
+
+  const {
+      activeIndex,
+      carouselRef,
+      goToSlide,
+      handleScroll,
+      resetCarousel
+  } = useCarousel<HTMLDivElement>();
+
 
   // FILTER TESTIMONIALS =======================================================
   const filteredTestimonials =
@@ -28,24 +38,11 @@ export function TestimonialsMobile({testimonials} : Props){
           (item) => item.serviceType === selectedService
         );
 
- // PAGINATION ===============================================================
-  const testimonialsPerPage = 6;
-
-  const totalPages = Math.ceil(                                    //calc total number of pages
-    filteredTestimonials.length / testimonialsPerPage
-  );
-
-  const startIndex = (currentPage - 1) * testimonialsPerPage;      //calc where current page start in array
-  const visibleTestimonials = filteredTestimonials.slice(          // extract with slice, current page testimonnials
-    startIndex,
-    startIndex + testimonialsPerPage
-  );
-
   
-  function handleFilter(service: string) {                         // to be clicked to filter 
-  setSelectedService(service);
-  setCurrentPage(1);
-}
+  function handleFilter(service: string) {           
+    setSelectedService(service);
+    resetCarousel();
+  }
 
   return (
     <main className={styles.root}>
@@ -109,9 +106,16 @@ export function TestimonialsMobile({testimonials} : Props){
         </button>
       </div>
 
-      <div className={styles.testimonialsContent}>
-        {visibleTestimonials.map((item)=>(
-          <div className={styles.testimonialCard} key={item._id}>  
+      <div 
+        className={`${styles.testimonialsContainer} ${carouselStyles.carouselContent}`}
+        ref={carouselRef}
+        onScroll={handleScroll}
+      >
+        {filteredTestimonials.map((item)=>(
+          <div 
+              className={`${styles.testimonialCard} ${carouselStyles.carouselCard}`}
+              key={item._id}
+            >  
             <div className={styles.testimonialServiceType}>
               <Icon name='shieldCheck' size='sm'></Icon>
               <p>{item.serviceType}</p>
@@ -151,26 +155,23 @@ export function TestimonialsMobile({testimonials} : Props){
         ))}
       </div>
 
-      <div className={styles.moreTestimonialsBtnContrainer}>
-
-        <button 
-          className={styles.previousTestimonies}
-          onClick={() => setCurrentPage((prev) => prev - 1)}
-          disabled={currentPage === 1}
-        >
-          Prev
-        </button>   
-
-        <button 
-        className={styles.nextTestimonies}
-        onClick={() => setCurrentPage((prev) => prev + 1)}
-        disabled={currentPage >= totalPages}                               
-        >
-          Next
-        </button>   
-
+      {/* Carousel sections ---------------------------------------------------------------------- */}
+      <div className={carouselStyles['carousel-section']}>
+          {filteredTestimonials.map((item, index) => (
+              <button
+                  key={item._id}
+                  className={
+                      activeIndex === index
+                          ? carouselStyles.activeDot
+                          : carouselStyles.dot
+                  }
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                  aria-current={activeIndex === index}
+              />
+          ))}
       </div>
+      
     </main>
   )
 }
-0

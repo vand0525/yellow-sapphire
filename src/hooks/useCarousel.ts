@@ -1,9 +1,10 @@
 import { useState, useRef } from 'react';
 
-export function useCarousel() {
+export function useCarousel<T extends HTMLElement = HTMLDivElement>() {
 
     const [activeIndex, setActiveIndex] = useState(0);
-    const carouselRef = useRef<HTMLElement>(null);
+
+    const carouselRef = useRef<T>(null);
 
     function goToSlide(index: number) {
 
@@ -52,10 +53,20 @@ export function useCarousel() {
         setActiveIndex(closestIndex);
     }
 
+
+    function resetCarousel() {
+        carouselRef.current?.scrollTo({
+            left: 0,
+            behavior: 'instant'
+        });
+        setActiveIndex(0);
+    }
+
     return {
         activeIndex,
         carouselRef,
         goToSlide,
-        handleScroll
+        handleScroll,
+        resetCarousel
     };
 }

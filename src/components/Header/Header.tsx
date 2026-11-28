@@ -1,10 +1,12 @@
 import { HeaderDesktop } from './HeaderDesktop';
 import { HeaderMobile } from './HeaderMobile';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-type HeaderProps = {
-  isDesktop: boolean;
-};
+export function Header() {
 
-export function Header({ isDesktop }: HeaderProps) {
-  return isDesktop ? <HeaderDesktop /> : <HeaderMobile />;
+    const isWideScreen = useMediaQuery('(min-width: 1281px)');
+
+    return isWideScreen
+        ? <HeaderDesktop />
+        : <HeaderMobile />;
 }

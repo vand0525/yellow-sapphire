@@ -1,0 +1,54 @@
+.carouselContent {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.carouselCard {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+
+.carousel-section {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.carouselDots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-8);
+    width: 100%;
+}
+
+.dot,
+.activeDot {
+    width: var(--space-3);
+    height: var(--space-3);
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.dot {
+    background-color: var(--color-outline);
+}
+
+.activeDot {
+    background-color: var(--color-primary);
+}
+
+.dot:active,
+.activeDot:active {
+    scale: var(--scale-active);
+}
