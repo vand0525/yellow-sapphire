@@ -110,7 +110,7 @@
   --page-max-width: 1440px;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 878px) {
   :root {
     --text-display-size: var(--text-display-large-size);
     --text-display-line: var(--text-display-large-line);

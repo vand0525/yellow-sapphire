@@ -1,0 +1,78 @@
+.button {
+  --button-hover-darken: 20%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-on-primary);
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.primary {
+  --button-bg: var(--color-primary);
+  background-color: var(--button-bg);
+}
+
+.secondary {
+  --button-bg: var(--color-secondary);
+  background-color: var(--button-bg);
+}
+
+.primary:hover,
+.secondary:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--button-bg),
+    black var(--button-hover-darken)
+  );
+}
+
+.outline {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.icon-stack {
+  display: grid;
+  place-items: center;
+}
+
+.icon-closed,
+.icon-open {
+  display: grid;
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.icon-closed {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.icon-open {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.button[aria-expanded="true"] .icon-closed {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.button[aria-expanded="true"] .icon-open {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-closed,
+  .icon-open {
+    transition: none;
+  }
+}

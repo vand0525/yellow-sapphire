@@ -1,136 +1,127 @@
-import { NavLink } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import { useBooking } from '../../hooks/useBooking';
-import { Logo } from '../../components/Logo/Logo';
-import { Icon } from '../Icon/Icon';
-import styles from './HeaderMobile.module.css'
+import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
+import { useBooking } from "../../hooks/useBooking";
+import { Logo } from "../../components/Logo/Logo";
+import { Icon } from "../Icon/Icon";
+import { IconButton } from "../IconButton/IconButton";
+import styles from "./HeaderMobile.module.css";
+import { Button } from "../Button/Button";
 
+const navigationItems = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/testimonials", label: "Testimonials" },
+];
+
+type NavigationItemProps = {
+  to: string;
+  label: string;
+  onClick: () => void;
+};
+
+function NavigationItem({ to, label, onClick }: NavigationItemProps) {
+  return (
+    <NavLink
+      className={styles["nav-item"]}
+      to={to}
+      onClick={onClick}
+    >
+      <span>{label}</span>
+    </NavLink>
+  );
+}
 
 export function HeaderMobile() {
   const { openBooking } = useBooking();
   const [isOpen, setIsOpen] = useState(false);
-  const [scrollDirection, setScrollDirection] = useState('up');
+  const [scrollDirection, setScrollDirection] = useState<"up" | "down">("up");
 
-  
-  {/* Hide header when scrolling down /show when scrolling Up -------------------- */}
-  function toggleMenu(){
-    setIsOpen(!isOpen);
+  function toggleMenu() {
+    setIsOpen((open) => !open);
+  }
+
+  function closeMenu() {
+    setIsOpen(false);
   }
 
   useEffect(() => {
-
     let previousScroll = window.scrollY;
 
     function handleScroll() {
-        const currentScroll = window.scrollY;
+      const currentScroll = window.scrollY;
 
-        if (currentScroll > previousScroll) {
-            setScrollDirection('down');
-        } else if (currentScroll < previousScroll) {
-            setScrollDirection('up');
-        }
-        previousScroll = currentScroll;
+      if (currentScroll > previousScroll) {
+        setScrollDirection("down");
+      } else if (currentScroll < previousScroll) {
+        setScrollDirection("up");
+      }
+
+      previousScroll = currentScroll;
     }
-    window.addEventListener('scroll', handleScroll);
 
-    // clearn memory
-    return () => {
-        window.removeEventListener('scroll', handleScroll);
-    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-}, []);
+  const headerClassName =
+    scrollDirection === "down" && !isOpen
+      ? `${styles["header-container"]} ${styles["header-hidden"]}`
+      : styles["header-container"];
 
+  const menuClassName = isOpen
+    ? `${styles["nav-menu"]} ${styles["nav-menu-open"]}`
+    : styles["nav-menu"];
 
+  return (
+    <>
+      <header className={`page-container ${headerClassName}`}>
+        <Logo variant="headerMobile" />
 
-return (
-        <header className={`${styles['header-container']}
-            ${scrollDirection === 'down' && !isOpen
-                ? styles['header-hidden']
-                : ''}`}>
+        <IconButton
+          icon="menu"
+          expandedIcon="close"
+          action={toggleMenu}
+          label={isOpen ? "Close menu" : "Open menu"}
+          expanded={isOpen}
+        />
+      </header>
 
-        <NavLink to="/" className={styles['header-logo']}>
-          <Logo variant='headerMobile'  />
-        </NavLink>
+      <div
+        className={
+          isOpen
+            ? `${styles["menu-overlay"]} ${styles["menu-overlay-open"]}`
+            : styles["menu-overlay"]
+        }
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
 
-        <button
-          className={styles['toggle-menu-btn']}
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-        >
-        {isOpen ? '✕' : '☰'}
-        </button>
+      <nav
+        className={menuClassName}
+        aria-label="Main navigation"
+        inert={!isOpen}
+      >
+        <div className={styles["nav-links"]}>
+          {navigationItems.map(({ to, label }) => (
+            <NavigationItem
+              key={to}
+              to={to}
+              label={label}
+              onClick={closeMenu}
+            />
+          ))}
+        </div>
 
-        {isOpen && (
-        <nav className={styles['pages-nav']} aria-label="Main navigation">
-          <NavLink 
-            onClick={toggleMenu}
-            to="/" 
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : '5px solid #99907c'
-            })}
-          >
-          Home
-          </NavLink>
-
-          <NavLink 
-            to="/about" 
-            onClick={toggleMenu}
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : '5px solid #99907c'
-            })}
-          >
-          About
-          </NavLink>
-
-          <NavLink 
-            to="/services" 
-            onClick={toggleMenu}
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : '5px solid #99907c'
-            })}
-          >
-          Services
-          </NavLink>
-
-          <NavLink 
-            to="/testimonials" 
-            onClick={toggleMenu}
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : '5px solid #99907c'
-            })}
-          >
-          Testimonials
-          </NavLink>
-
-          <button
-            type="button"
-            className={styles['header-booking-btn']}
-            onClick={openBooking}
-          >
-            Book a Meeting
-            <Icon
-              name='send'
-              className={styles['booking-icon']}
-            >
-
-            </Icon>
-          </button>
-        </nav>
-        )}
-
-        {isOpen && (
-          <div
-              className={styles['menu-overlay']}
-              onClick={toggleMenu}
-              aria-hidden="true"
-          />
-        )}
-
-    </header>
+        <Button
+          variant="primary"
+          size="md"
+          action={openBooking}
+          label="Book a Meeting"
+          icon="send"
+          fullWidth
+        />
+      </nav>
+    </>
   );
 }

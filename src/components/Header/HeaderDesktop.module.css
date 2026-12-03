@@ -1,9 +1,7 @@
 /* GLOBAL HEADER CSS ============================================= */
 .header-container {
   background-color: var(--color-on-primary);
-  min-height: 138px;
   padding-block: var(--space-6);
-  padding-inline: var(--space-12);
 }
 
 /* NAVIGATION BAR ============================================= */
