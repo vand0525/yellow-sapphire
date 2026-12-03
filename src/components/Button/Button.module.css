@@ -32,10 +32,27 @@
 }
 
 .outline {
-  color: var(--color-secondary);
+  --outline-tint-strength: 20%;
+  --outline-tint: color-mix(
+    in srgb,
+    var(--color-secondary) var(--outline-tint-strength),
+    transparent
+  );
+
+  background-color: transparent;
   border-color: var(--color-secondary);
+  color: var(--color-secondary);
 }
 
+.outline:active {
+  background-color: var(--outline-tint);
+}
+
+@media (hover: hover) {
+  .outline:hover {
+    background-color: var(--outline-tint);
+  }
+}
 .md {
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);
