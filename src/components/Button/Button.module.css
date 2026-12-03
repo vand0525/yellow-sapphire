@@ -1,11 +1,12 @@
 .button {
-  --button-hover-darken: 20%;
+  --button-press-darken: 20%;
 
   display: flex;
   align-items: center;
   gap: var(--space-4);
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color var(--transition-fast);
 }
 
@@ -21,12 +22,12 @@
   color: var(--color-on-primary);
 }
 
-.primary:hover,
-.secondary:hover {
+.primary:active,
+.secondary:active {
   background-color: color-mix(
     in srgb,
     var(--button-bg),
-    black var(--button-hover-darken)
+    black var(--button-press-darken)
   );
 }
 
