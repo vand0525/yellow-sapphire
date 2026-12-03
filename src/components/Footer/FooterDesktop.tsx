@@ -1,4 +1,4 @@
-import { useBooking } from "../../hooks/useBooking";
+import { useBooking } from "../../providers/BookingProvider";
 import { Button } from "../Button/Button";
 import { Logo } from "../Logo/Logo";
 import styles from "./FooterDesktop.module.css";

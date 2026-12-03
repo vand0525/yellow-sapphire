@@ -3,9 +3,9 @@ import { Header } from '../components/Header/Header';
 import { Footer } from '../components/Footer/Footer';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { BookingProvider } from '../hooks/useBooking';
-import { ContentProvider } from '../hooks/useContent';
 import { DESKTOP_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
+import { BookingProvider } from '../providers/BookingProvider';
+import { ContentProvider } from '../providers/ContentProvider';
 import type { PageContext } from './types';
 
 export function AppLayout() {

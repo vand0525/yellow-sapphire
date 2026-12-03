@@ -1,6 +1,6 @@
 import { useOutletContext, useParams } from 'react-router-dom';
 import type { PageContext } from '../../app/types';
-import { useContent } from '../../hooks/useContent';
+import { useContent } from '../../providers/ContentProvider';
 import { ServiceDetailDesktop } from './ServiceDetailDesktop';
 import { ServiceDetailMobile } from './ServiceDetailMobile';
 

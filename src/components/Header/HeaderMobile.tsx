@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { useBooking } from "../../hooks/useBooking";
+import { useBooking } from "../../providers/BookingProvider";
 import { Logo } from "../../components/Logo/Logo";
 import { IconButton } from "../IconButton/IconButton";
 import styles from "./HeaderMobile.module.css";

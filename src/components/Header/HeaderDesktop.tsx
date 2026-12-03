@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { useBooking } from "../../hooks/useBooking";
+import { useBooking } from "../../providers/BookingProvider";
 import { Logo } from "../../components/Logo/Logo";
 import { FULL_SCREEN_QUERY, useMediaQuery } from "../../hooks/useMediaQuery";
 import styles from "./HeaderDesktop.module.css";

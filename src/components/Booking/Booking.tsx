@@ -1,4 +1,4 @@
-import { useContent } from '../../hooks/useContent';
+import { useContent } from '../../providers/ContentProvider';
 import { BookingDesktop } from './BookingDesktop';
 import { BookingMobile } from './BookingMobile';
 import './Booking.module.css';
