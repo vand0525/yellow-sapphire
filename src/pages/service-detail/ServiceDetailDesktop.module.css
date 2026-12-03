@@ -146,7 +146,7 @@
                 padding: var(--space-4) var(--space-4);
             }
 
-            .whoWeHelpIconContainer > img{
+            .whoWeHelpIconContainer img{
                 filter: brightness(0) saturate(100%);
             }
 

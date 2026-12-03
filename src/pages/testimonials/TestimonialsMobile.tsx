@@ -5,10 +5,10 @@ import { Carousel } from '../../components/Carousel/Carousel';
 import { Icon } from '../../components/Icon/Icon'
 
 type Props = {
-  testimonials: Testimonial[]
+  content: Testimonial[]
 }
 
-export function TestimonialsMobile({testimonials} : Props){
+export function TestimonialsMobile({content} : Props){
 
   const [selectedService, setSelectedService] = useState<string>('All');
 
@@ -16,16 +16,16 @@ export function TestimonialsMobile({testimonials} : Props){
   // FILTER TESTIMONIALS =======================================================
   const filteredTestimonials =
     selectedService === 'All' 
-      ? testimonials
+      ? content
       : selectedService === 'Other'
-        ? testimonials.filter((item)=> 
+        ? content.filter((item)=> 
           ![
             'Responsible AI Adoption',
             'AI Consulting',
             'Grant Writing'
           ].includes(item.serviceType)
         )
-      : testimonials.filter(
+      : content.filter(
           (item) => item.serviceType === selectedService
         );
 

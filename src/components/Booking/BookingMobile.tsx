@@ -1,16 +1,32 @@
+import { Image } from '../Image/Image';
+import type { Booking } from '../../lib/booking';
 import styles from './BookingMobile.module.css';
 
 type BookingMobileProps = {
+  content: Booking;
   close: () => void;
 };
 
-export function BookingMobile({ close }: BookingMobileProps) {
+export function BookingMobile({ content, close }: BookingMobileProps) {
   return (
     <div className={styles.root}>
-      <p>Booking (mobile)</p>
       <button type="button" onClick={close}>
         Close
       </button>
+
+      {content.steps.map((step) => (
+        <article key={step._key}>
+          <Image src={step.imageUrl} alt="" />
+          <h2>{step.title}</h2>
+          <p>{step.description}</p>
+        </article>
+      ))}
+
+      <section>
+        <h2>{content.closingTitle}</h2>
+        <p>{content.closingDescription}</p>
+        {content.closingNote ? <p>{content.closingNote}</p> : null}
+      </section>
     </div>
   );
 }

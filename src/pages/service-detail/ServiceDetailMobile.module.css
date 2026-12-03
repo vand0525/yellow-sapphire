@@ -171,7 +171,7 @@
             box-sizing: border-box;
         }
 
-        .whoWeHelpIconContainer > img{
+        .whoWeHelpIconContainer img{
             filter: brightness(0) saturate(100%);
             max-width: 100%;
             max-height: 100%;

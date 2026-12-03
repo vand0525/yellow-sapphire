@@ -1,14 +1,15 @@
 import styles from './ServicesDesktop.module.css'                   
 import { Link } from 'react-router-dom'
 import type { Service} from '../../lib/services';
+import { Image } from '../../components/Image/Image'
 import { Icon } from '../../components/Icon/Icon'
 
 
 type Props = {
-  services: Service[];
+  content: Service[];
 }
 
-export function ServicesDesktop({services} : Props) {
+export function ServicesDesktop({content} : Props) {
   
 
   return (
@@ -23,7 +24,7 @@ export function ServicesDesktop({services} : Props) {
       {/* SERVICES GRID ======================================================================================================================= */}
       {/* Major Services ---------------------------------------------------------------------------------------*/} 
       <section className={styles['major-services-grid']}>
-        {services
+        {content
           .filter((service) => service.category === 'major')                // Filter out minor services
           .map((service, index) =>                                          // map major services then render
             <Link
@@ -39,13 +40,13 @@ export function ServicesDesktop({services} : Props) {
                 >0{index+1}
                 </span>
 
-                <img
+                <Image
                   className={`
                     ${styles['major-service-image']} 
                     ${styles[`major-service-image-${index}`]}
                   `}
-                  src={service.imageUrl}  
-                  alt="Major-Service-Image" 
+                  src={service.imageUrl}
+                  alt={service.name}
                 />   
 
                 <div className={styles['major-service-information']}>
@@ -71,7 +72,7 @@ export function ServicesDesktop({services} : Props) {
       </div>
 
       <section className={styles['minor-services-grid']}>
-        {services
+        {content
           .filter((service) => service.category === 'minor')                       // Filter out major services
           .map((service) =>                                                        // map minor services then render                                                  
             <Link

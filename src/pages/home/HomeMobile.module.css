@@ -1,2 +1,6 @@
 .root {
 }
+
+.hero {
+  max-width: 320px;
+}

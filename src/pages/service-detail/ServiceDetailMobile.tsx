@@ -1,17 +1,22 @@
 import styles from './ServiceDetailMobile.module.css';
 import { images } from '../../assets/images';
 import { Carousel } from '../../components/Carousel/Carousel';
+import { Image } from '../../components/Image/Image';
 import { Icon } from '../../components/Icon/Icon'
 import { Link } from 'react-router-dom';
 import type { Service} from '../../lib/services';
 import type { Testimonial} from '../../lib/testimonials';
 
 type Props = {
-  services: Service;
-  testimonials: Testimonial[];
+  content: {
+    service: Service;
+    testimonials: Testimonial[];
+  };
 }
 
-export function ServiceDetailMobile({services, testimonials} : Props) {
+export function ServiceDetailMobile({content} : Props) {
+  const { service, testimonials } = content;
+
   return (
     <main className={styles.ServiceDetailMobile}> 
       {/* serviceDetailsHero ------------------------------------------------------------------------- */}
@@ -40,22 +45,20 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
             <span className={styles.accentLine}></span>
           </div>
           <p className={styles.sectionDescription}>
-            {services.whatWeDoDescription}
+            {service.whatWeDoDescription}
           </p>
         </div>
 
         <div className={styles.whatWeDoContent}>
-          {services.whatWeDo?.map((item) => (
+          {service.whatWeDo?.map((item) => (
 
             <div className={styles.whatWeDoCard} key={item._key}>
 
-              {item.imageUrl && (
-                <img 
-                  className={styles.whatWeDoImg} 
-                  src={item.imageUrl} 
-                  alt={item.title} 
-                />
-              )}
+              <Image
+                className={styles.whatWeDoImg}
+                src={item.imageUrl}
+                alt={item.title}
+              />
               
               <div>
                 <h3 className={styles.sectionCardTitle}>
@@ -80,18 +83,18 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
             <span className={styles.accentLine}></span>
           </div>
           <p className={styles.sectionDescription}>
-            {services.whoWeHelpDescription}
+            {service.whoWeHelpDescription}
           </p>
         </div>
 
         <Carousel className={styles.whoWeHelpContent}>
-          {services.whoWeHelp?.map((item)=>(
+          {service.whoWeHelp?.map((item)=>(
             <div
               className={styles.whoWeHelpCard}
               key={item._key}
             >
               <div className={styles.whoWeHelpIconContainer}>
-                <img  src={item.iconUrl} alt={item.title} />
+                <Image src={item.iconUrl} alt={item.title} />
               </div>
               <h3 className={styles.sectionCardTitle}>
                 {item.title}
@@ -116,12 +119,12 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
             <span className={styles.accentLine}></span>
           </div>
           <p className={styles.sectionDescription}>
-            {services.howWeWorkDescription}
+            {service.howWeWorkDescription}
           </p>
         </div>
 
         <div className={styles.howWeWorkContent}>
-          {services.howWeWork?.map((item, index)=>(
+          {service.howWeWork?.map((item, index)=>(
             <div className={styles.howWeWorkCard} key={item._key}>
               <span>0{index+1}</span>
               <div>
@@ -149,7 +152,7 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
 
         <Carousel className={styles.relatedTestimonialsContent}>
           {testimonials
-            .filter((item) => item.serviceType === services.name)
+            .filter((item) => item.serviceType === service.name)
             .map((item)=>(
               <div
                 className={styles.relatedTestimonialCard}

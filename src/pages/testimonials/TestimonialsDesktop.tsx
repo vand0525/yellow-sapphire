@@ -4,10 +4,10 @@ import type { Testimonial} from '../../lib/testimonials';
 import { Icon } from '../../components/Icon/Icon'
 
 type Props = {
-  testimonials: Testimonial[]
+  content: Testimonial[]
 }
 
-export function TestimonialsDesktop({testimonials} : Props){
+export function TestimonialsDesktop({content} : Props){
 
   const [selectedService, setSelectedService] = useState<string>('All');
   const [currentPage, setCurrentPage] = useState(1);
@@ -15,16 +15,16 @@ export function TestimonialsDesktop({testimonials} : Props){
   // FILTER TESTIMONIALS =======================================================
   const filteredTestimonials =
     selectedService === 'All' 
-      ? testimonials
+      ? content
       : selectedService === 'Other'
-        ? testimonials.filter((item)=> 
+        ? content.filter((item)=> 
           ![
             'Responsible AI Adoption',
             'AI Consulting',
             'Grant Writing'
           ].includes(item.serviceType)
         )
-      : testimonials.filter(
+      : content.filter(
           (item) => item.serviceType === selectedService
         );
 

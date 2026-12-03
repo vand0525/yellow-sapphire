@@ -4,6 +4,7 @@ import {
   CalendarDays,
   Handshake,
   HeartPulse,
+  Image as ImageIcon,
   Landmark,
   ListSortDescending,
   Menu,
@@ -33,6 +34,7 @@ const iconMap = {
   close: X,
   send: Send,
   info: Info,
+  image: ImageIcon,
 } as const satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof iconMap;

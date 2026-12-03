@@ -1,5 +1,6 @@
 import styles from './ServiceDetailDesktop.module.css';
 import { images } from '../../assets/images';
+import { Image } from '../../components/Image/Image';
 import { Icon } from '../../components/Icon/Icon'
 import { Link } from 'react-router-dom';
 import type { Service} from '../../lib/services';
@@ -7,11 +8,14 @@ import type { Testimonial} from '../../lib/testimonials';
 
 
 type Props = {
-  services: Service;
-  testimonials: Testimonial[];
+  content: {
+    service: Service;
+    testimonials: Testimonial[];
+  };
 }
 
-export function ServiceDetailDesktop({services, testimonials} : Props) {
+export function ServiceDetailDesktop({content} : Props) {
+  const { service, testimonials } = content;
   
   return (
     <main className={styles.ServiceDetailDesktop}> 
@@ -41,22 +45,20 @@ export function ServiceDetailDesktop({services, testimonials} : Props) {
             <span className={styles.accentLine}></span>
           </div>
           <p className={styles.sectionDescription}>
-            {services.whatWeDoDescription}
+            {service.whatWeDoDescription}
           </p>
         </div>
 
         <div className={styles.whatWeDoContent}>
-          {services.whatWeDo?.map((item) => (
+          {service.whatWeDo?.map((item) => (
 
             <div className={styles.whatWeDoCard} key={item._key}>
 
-              {item.imageUrl && (
-                <img 
-                  className={styles.whatWeDoImg} 
-                  src={item.imageUrl} 
-                  alt={item.title} 
-                />
-              )}
+              <Image
+                className={styles.whatWeDoImg}
+                src={item.imageUrl}
+                alt={item.title}
+              />
               
               <div>
                 <h3 className={styles.sectionCardTitle}>
@@ -82,15 +84,15 @@ export function ServiceDetailDesktop({services, testimonials} : Props) {
             <span className={styles.accentLine}></span>
           </div>
           <p className={styles.sectionDescription}>
-            {services.whoWeHelpDescription}
+            {service.whoWeHelpDescription}
           </p>
         </div>
 
         <div className={styles.whoWeHelpContent}>
-          {services.whoWeHelp?.map((item)=>(
+          {service.whoWeHelp?.map((item)=>(
             <div className={styles.whoWeHelpCard} key={item._key} >
               <div className={styles.whoWeHelpIconContainer}>
-                <img  src={item.iconUrl} alt={item.title} />
+                <Image src={item.iconUrl} alt={item.title} />
               </div>
               <h3 className={styles.sectionCardTitle}>
                 {item.title}
@@ -115,12 +117,12 @@ export function ServiceDetailDesktop({services, testimonials} : Props) {
             <span className={styles.accentLine}></span>
           </div>
           <p className={styles.sectionDescription}>
-            {services.howWeWorkDescription}
+            {service.howWeWorkDescription}
           </p>
         </div>
 
         <div className={styles.howWeWorkContent}>
-          {services.howWeWork?.map((item, index)=>(
+          {service.howWeWork?.map((item, index)=>(
             <div className={styles.howWeWorkCard} key={item._key}>
               <span>0{index+1}</span>
               <div>
@@ -148,7 +150,7 @@ export function ServiceDetailDesktop({services, testimonials} : Props) {
 
         <div className={styles.relatedTestimonialsContent}>
           {testimonials
-            .filter((item) => item.serviceType === services.name)          // map the same services type of the page
+            .filter((item) => item.serviceType === service.name)
             .map((item)=>(
               <div className={styles.relatedTestimonialCard} key={item._id}>  
                 <div className={styles.testimonialServiceType}>

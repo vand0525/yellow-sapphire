@@ -146,11 +146,14 @@
 }
 
 .major-service-image {
-    object-fit: contain;
     max-width: 60%;
     max-height: 60%;
     width: auto;
     height: auto;
+}
+
+.major-service-image img {
+    object-fit: contain;
 }
 
 /* SERVICE NUMBER ======================================================= */

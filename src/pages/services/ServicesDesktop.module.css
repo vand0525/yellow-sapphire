@@ -100,6 +100,9 @@
                     margin-right: var(--space-12);
                     padding: var(--space-6) var(--space-8);
                     box-shadow: var(--shadow-lg);
+                }
+
+                .major-service-image img{
                     object-fit: contain;
                 }
                 .major-service-image-0{
@@ -276,7 +279,6 @@
         margin-bottom: var(--space-6);
         padding: 90px;
         box-shadow: var(--shadow-lg);
-        object-fit: contain;
     }
 }
 

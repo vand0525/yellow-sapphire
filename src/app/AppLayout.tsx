@@ -4,6 +4,7 @@ import { Footer } from '../components/Footer/Footer';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { BookingProvider } from '../hooks/useBooking';
+import { ContentProvider } from '../hooks/useContent';
 import { DESKTOP_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import type { PageContext } from './types';
 
@@ -20,14 +21,16 @@ export function AppLayout() {
   }, [pathname]);
 
   return (
-    <BookingProvider isDesktop={isDesktop}>
-      <div className="page-shell">
-        <Header isDesktop={isDesktop} />
-        <div className="page-main">
-          <Outlet context={{ isDesktop } satisfies PageContext} />
+    <ContentProvider>
+      <BookingProvider isDesktop={isDesktop}>
+        <div className="page-shell">
+          <Header isDesktop={isDesktop} />
+          <div className="page-main">
+            <Outlet context={{ isDesktop } satisfies PageContext} />
+          </div>
+          <Footer isDesktop={isDesktop} />
         </div>
-        <Footer isDesktop={isDesktop} />
-      </div>
-    </BookingProvider>
+      </BookingProvider>
+    </ContentProvider>
   );
 }

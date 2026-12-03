@@ -2,14 +2,15 @@ import styles from './ServicesMobile.module.css'
 import { Link } from 'react-router-dom'
 import type { Service} from '../../lib/services';
 import { Carousel } from '../../components/Carousel/Carousel'
+import { Image } from '../../components/Image/Image'
 import { Icon } from '../../components/Icon/Icon'
 
 
 type Props = {
-  services: Service[];
+  content: Service[];
 }
 
-export function ServicesMobile({services} : Props) {
+export function ServicesMobile({content} : Props) {
   return (
     <main className={styles['services-page']}>
       
@@ -22,7 +23,7 @@ export function ServicesMobile({services} : Props) {
       {/* SERVICES GRID ======================================================================================================================= */}
       {/* Major Services ---------------------------------------------------------------------------------------*/} 
       <section className={styles['major-services-grid']}>
-        {services
+        {content
           .filter((service) => service.category === 'major')                // Filter out minor services
           .map((service, index) =>                                          // map major services then render
             <Link
@@ -47,13 +48,13 @@ export function ServicesMobile({services} : Props) {
                   >0{index+1}
                   </span>
 
-                  <img
+                  <Image
                     className={`
                       ${styles['major-service-image']} 
                       ${styles[`major-service-image-${index}`]}
                     `}
-                    src={service.imageUrl}  
-                    alt="Major-Service-Image" 
+                    src={service.imageUrl}
+                    alt={service.name}
                   />   
                 </div>
 
@@ -81,7 +82,7 @@ export function ServicesMobile({services} : Props) {
       </div>
 
       <Carousel className={styles['minor-services-grid']}>
-        {services
+        {content
           .filter((service) => service.category === 'minor')
           .map((service) =>
             <Link
