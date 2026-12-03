@@ -1,11 +1,10 @@
 import styles from './ServiceDetailMobile.module.css';
-import carouselStyles  from '../../styles/Carousel.module.css';
 import { images } from '../../assets/images';
+import { Carousel } from '../../components/Carousel/Carousel';
 import { Icon } from '../../components/Icon/Icon'
 import { Link } from 'react-router-dom';
 import type { Service} from '../../lib/services';
 import type { Testimonial} from '../../lib/testimonials';
-import { useCarousel } from '../../hooks/useCarousel';
 
 type Props = {
   services: Service;
@@ -13,11 +12,6 @@ type Props = {
 }
 
 export function ServiceDetailMobile({services, testimonials} : Props) {
-
-  const whoWeHelpCarousel = useCarousel<HTMLDivElement>();
-  const testimonialsCarousel = useCarousel<HTMLDivElement>();
-
-  
   return (
     <main className={styles.ServiceDetailMobile}> 
       {/* serviceDetailsHero ------------------------------------------------------------------------- */}
@@ -90,45 +84,24 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
           </p>
         </div>
 
-        <div 
-          className={`${styles.whoWeHelpContent} ${carouselStyles.carouselContent}`}
-          ref={whoWeHelpCarousel.carouselRef}
-          onScroll={whoWeHelpCarousel.handleScroll}
-        >
+        <Carousel className={styles.whoWeHelpContent}>
           {services.whoWeHelp?.map((item)=>(
-            <div  
-              className={`${styles.whoWeHelpCard} ${carouselStyles.carouselCard}`} 
-              key={item._key
-            }>
+            <div
+              className={styles.whoWeHelpCard}
+              key={item._key}
+            >
               <div className={styles.whoWeHelpIconContainer}>
                 <img  src={item.iconUrl} alt={item.title} />
               </div>
               <h3 className={styles.sectionCardTitle}>
                 {item.title}
               </h3>
-              <p className={styles.sectionCardDescription}> 
+              <p className={styles.sectionCardDescription}>
                 {item.description}
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Carousel sections ---------------------------------------------------------------------- */}
-        <div className={carouselStyles ['carousel-section']}>
-          {services.whoWeHelp?.map((item, index)=> (
-              <button
-                  key={item._key}
-                  className={
-                        whoWeHelpCarousel.activeIndex === index
-                          ? carouselStyles .activeDot
-                          : carouselStyles .dot
-                  }
-                  onClick={() => whoWeHelpCarousel.goToSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  aria-current={whoWeHelpCarousel.activeIndex === index}
-              />
-          ))}
-        </div>
+        </Carousel>
         
       </section>
 
@@ -174,18 +147,14 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
           </div>
         </div>
 
-        <div 
-          className={`${styles.relatedTestimonialsContent} ${carouselStyles.carouselContent}`}
-          ref={testimonialsCarousel.carouselRef}
-          onScroll={testimonialsCarousel.handleScroll}
-        >
+        <Carousel className={styles.relatedTestimonialsContent}>
           {testimonials
-            .filter((item) => item.serviceType === services.name) // map the same services type of the page
+            .filter((item) => item.serviceType === services.name)
             .map((item)=>(
-              <div 
-                className={`${styles.relatedTestimonialCard} ${carouselStyles.carouselCard}`} 
+              <div
+                className={styles.relatedTestimonialCard}
                 key={item._id}
-              >  
+              >
                 <div className={styles.testimonialServiceType}>
                   <Icon name='shieldCheck' size='sm'></Icon>
                   <p>{item.serviceType}</p>
@@ -196,11 +165,11 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
                     {item.name}*
                   </h3>
                   <div className={styles.testimonialDescription}>
-                    <Icon 
-                      className={styles.testimonialIcon} 
-                      name='quote' 
+                    <Icon
+                      className={styles.testimonialIcon}
+                      name='quote'
                       size='md'
-                    > 
+                    >
                     </Icon>
                     <p>
                       {item.description}
@@ -223,26 +192,7 @@ export function ServiceDetailMobile({services, testimonials} : Props) {
                 </div>
               </div>
           ))}
-        </div>
-
-        {/* Carousel sections ---------------------------------------------------------------------- */}
-        <div className={carouselStyles ['carousel-section']}>
-          {testimonials
-              .filter((item) => item.serviceType === services.name)
-              .map((item, index)=>(
-              <button
-                  key={item._id}
-                  className={
-                      testimonialsCarousel.activeIndex === index
-                          ? carouselStyles .activeDot
-                          : carouselStyles .dot
-                  }
-                  onClick={() => testimonialsCarousel.goToSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  aria-current={testimonialsCarousel.activeIndex === index}
-              />
-          ))}
-        </div>   
+        </Carousel>   
 
 
         <Link 

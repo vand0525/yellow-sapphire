@@ -11,8 +11,6 @@
 .mark {
   width: var(--logo-mark-width);
   height: var(--logo-mark-height);
-  flex-shrink: 0;
-  display: block;
 }
 
 .wordmark {
@@ -39,6 +37,11 @@
   --logo-gap: var(--space-3);
   --logo-wordmark-size: var(--text-headline-small-size);
   --logo-wordmark-line: var(--text-headline-small-line);
+}
+
+.iconOnly {
+  --logo-mark-width: 32px;
+  --logo-mark-height: 53px;
 }
 
 .footerDesktop {

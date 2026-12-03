@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export const DESKTOP_QUERY = '(min-width: 800px)';
+export const DESKTOP_QUERY = '(min-width: 878px)';
+export const FULL_SCREEN_QUERY = '(min-width: 1274px)';
 
 export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState<boolean>(() =>

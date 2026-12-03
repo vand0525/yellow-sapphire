@@ -1,9 +1,8 @@
-import styles from './ServicesMobile.module.css'        
-import carouselStyles  from '../../styles/Carousel.module.css';           
+import styles from './ServicesMobile.module.css'
 import { Link } from 'react-router-dom'
 import type { Service} from '../../lib/services';
+import { Carousel } from '../../components/Carousel/Carousel'
 import { Icon } from '../../components/Icon/Icon'
-import { useCarousel } from '../../hooks/useCarousel';
 
 
 type Props = {
@@ -11,14 +10,6 @@ type Props = {
 }
 
 export function ServicesMobile({services} : Props) {
-
-  const {
-    activeIndex,
-    carouselRef,
-    goToSlide,
-    handleScroll
-  } = useCarousel<HTMLElement>();
-
   return (
     <main className={styles['services-page']}>
       
@@ -89,17 +80,13 @@ export function ServicesMobile({services} : Props) {
           <span></span>
       </div>
 
-      <section 
-        className={`${styles['minor-services-grid']} ${carouselStyles.carouselContent}`} 
-        ref={carouselRef}
-        onScroll={handleScroll}
-      >        
+      <Carousel className={styles['minor-services-grid']}>
         {services
-          .filter((service) => service.category === 'minor')                       // Filter out major services
-          .map((service) =>                                                        // map minor services then render                                                  
+          .filter((service) => service.category === 'minor')
+          .map((service) =>
             <Link
-            to={`/services/${service.slug}`} 
-            className={`${styles['minor-service-card']} ${carouselStyles.carouselCard}`}
+            to={`/services/${service.slug}`}
+            className={styles['minor-service-card']}
             key={service._id}>
                 <div className={styles['minor-service-accent']} aria-hidden="true"></div>
                 <div className={styles['minor-service-information']}>
@@ -112,29 +99,9 @@ export function ServicesMobile({services} : Props) {
                   </span>
 
                 </div>
-            </Link>                                                                              
+            </Link>
           )}
-          
-      </section>
-
-      {/* Carousel sections ---------------------------------------------------------------------- */}
-      <section className={carouselStyles['carousel-section']}>
-        {services
-          .filter((service)=> service.category === 'minor')
-          .map((item, index) => (
-            <button
-                key={item._id}
-                className={
-                    activeIndex === index
-                        ? carouselStyles.activeDot
-                        : carouselStyles.dot
-                }
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={activeIndex === index}
-            />
-        ))}
-      </section>
+      </Carousel>
     </main>
     )
   }

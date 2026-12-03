@@ -5,6 +5,8 @@ type BookingDesktopProps = {
 };
 
 export function BookingDesktop({ close }: BookingDesktopProps) {
+  console.log("open");
+
   return (
     <div className={styles.root}>
       <p>Booking (desktop)</p>

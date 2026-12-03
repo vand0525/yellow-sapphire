@@ -1,84 +1,72 @@
 /* GLOBAL HEADER CSS ============================================= */
-.header-container{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-8);
-    margin: var(--space-8) var(--space-0);
-    background-color: var(--color-on-primary);
+.header-container {
+  background-color: var(--color-on-primary);
+  min-height: 138px;
+  padding-block: var(--space-6);
+  padding-inline: var(--space-12);
 }
 
-/* LOGO CSS ================================================== */
-.header-logo{
-        transition: var(--transition-normal);
-        padding: var(--space-3) var(--space-4);
-        border-radius: var(--radius-lg);
-}
-.header-logo:hover {
-    background-color: var(--color-secondary);
+/* NAVIGATION BAR ============================================= */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
 }
 
-.header-logo:hover > span {
-    color: var(--color-on-primary);
+.nav-links {
+  display: flex;
 }
 
-.header-logo:active {
-    scale: var(--scale-active);
-    color: var(--color-on-primary);
-    box-shadow: var(--shadow-lg)
+.nav-links-full-screen {
+    gap: var(--space-4);
 }
 
-/* NAV PAGES CSS ============================================= */
-.pages-nav{
-    display: flex;
-    gap: var(--space-10);
-}   
-    .pages-nav > a{
-        text-decoration: none;
-        color: var(--color-secondary);
-        font-size: var(--text-headline-small-size);
-        font-family: var(--font-body);
-        line-height: var(--text-headline-medium-line);
-        padding: var(--space-4) var(--space-5);
-        border-radius: var(--radius-lg);
-        transition: var(--transition-fast);
-    }
-    .pages-nav > a:hover{
-        background-color: var(--color-secondary);
-        color: var(--color-on-primary);
-    }
-    .pages-nav > a:active{
-        box-shadow: var(--shadow-lg);
-        background-color: var(--color-secondary);
-        scale: var(--scale-active);
-    }
+/* NAVIGATION ITEM ============================================= */
+.nav-item {
+  position: relative;
+  line-height: var(--text-title-line);
+  color: var(--color-secondary);
+  text-align: center;
+  padding-block: var(--space-6);
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--transition-fast),
+    font-weight var(--transition-fast);
+}
 
-    .header-booking-btn{
-        display: flex;
-        cursor: pointer;
-        padding: var(--space-6) var(--space-6);
-        color: var(--color-on-primary);
-        font-family: var(--font-body);
-        font-size: var(--text-body-xl-size);
-        font-weight: 700;
-        background-color: var(--color-primary);
-        border: none;
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-lg);
-        transition: var(--transition-fast);
-    }   
-        .header-booking-btn:hover{
-            background-color: var(--color-secondary);
+.nav-item-size-lg {
+  inline-size: 138px;
+  font-size: var(--text-title-size);
+}
 
-        }
+.nav-item-size-md {
+  inline-size: 124px;
+  font-size: var(--text-body-xl-size);
+}
 
-        .header-booking-btn:active{
-            box-shadow: var(--shadow-lg);
-            scale: var(--scale-active);
-        }
+.nav-item:not([aria-current="page"]):hover {
+  color: var(--color-primary);
+  font-weight: bold;
+}
 
-        .booking-icon{
-            margin-left: var(--space-4);
-        }
+.nav-item[aria-current="page"] {
+  font-weight: bold;
+}
 
+.nav-item::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -2px;
+  block-size: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-normal);
+  pointer-events: none;
+}
 
+.nav-item[aria-current="page"]::after {
+  transform: scaleX(1);
+}

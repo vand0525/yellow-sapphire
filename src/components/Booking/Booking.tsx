@@ -1,6 +1,6 @@
-import { BookingDesktop } from './BookingDesktop';
-import { BookingMobile } from './BookingMobile';
-import './Booking.module.css';
+import { BookingDesktop } from "./BookingDesktop";
+import { BookingMobile } from "./BookingMobile";
+import "./Booking.module.css";
 
 type BookingProps = {
   isDesktop: boolean;
@@ -8,6 +8,7 @@ type BookingProps = {
 };
 
 export function Booking({ isDesktop, close }: BookingProps) {
+
   return isDesktop ? (
     <BookingDesktop close={close} />
   ) : (

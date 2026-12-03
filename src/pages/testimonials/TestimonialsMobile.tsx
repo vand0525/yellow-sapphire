@@ -1,9 +1,8 @@
 import styles from './TestimonialsMobile.module.css';
-import carouselStyles  from '../../styles/Carousel.module.css';
 import { useState } from 'react';
 import type { Testimonial} from '../../lib/testimonials';
+import { Carousel } from '../../components/Carousel/Carousel';
 import { Icon } from '../../components/Icon/Icon'
-import { useCarousel } from '../../hooks/useCarousel';
 
 type Props = {
   testimonials: Testimonial[]
@@ -12,14 +11,6 @@ type Props = {
 export function TestimonialsMobile({testimonials} : Props){
 
   const [selectedService, setSelectedService] = useState<string>('All');
-
-  const {
-      activeIndex,
-      carouselRef,
-      goToSlide,
-      handleScroll,
-      resetCarousel
-  } = useCarousel<HTMLDivElement>();
 
 
   // FILTER TESTIMONIALS =======================================================
@@ -39,9 +30,8 @@ export function TestimonialsMobile({testimonials} : Props){
         );
 
   
-  function handleFilter(service: string) {           
+  function handleFilter(service: string) {
     setSelectedService(service);
-    resetCarousel();
   }
 
   return (
@@ -106,16 +96,15 @@ export function TestimonialsMobile({testimonials} : Props){
         </button>
       </div>
 
-      <div 
-        className={`${styles.testimonialsContainer} ${carouselStyles.carouselContent}`}
-        ref={carouselRef}
-        onScroll={handleScroll}
+      <Carousel
+        className={styles.testimonialsContainer}
+        resetKey={selectedService}
       >
         {filteredTestimonials.map((item)=>(
-          <div 
-              className={`${styles.testimonialCard} ${carouselStyles.carouselCard}`}
+          <div
+              className={styles.testimonialCard}
               key={item._id}
-            >  
+            >
             <div className={styles.testimonialServiceType}>
               <Icon name='shieldCheck' size='sm'></Icon>
               <p>{item.serviceType}</p>
@@ -126,11 +115,11 @@ export function TestimonialsMobile({testimonials} : Props){
                 {item.name}
               </h3>
               <div className={styles.testimonialDescription}>
-                <Icon 
-                  className={styles.testimonialIcon} 
-                  name='quote' 
+                <Icon
+                  className={styles.testimonialIcon}
+                  name='quote'
                   size='md'
-                > 
+                >
                 </Icon>
                 <p>
                   {item.description}
@@ -153,24 +142,7 @@ export function TestimonialsMobile({testimonials} : Props){
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Carousel sections ---------------------------------------------------------------------- */}
-      <div className={carouselStyles['carousel-section']}>
-          {filteredTestimonials.map((item, index) => (
-              <button
-                  key={item._id}
-                  className={
-                      activeIndex === index
-                          ? carouselStyles.activeDot
-                          : carouselStyles.dot
-                  }
-                  onClick={() => goToSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  aria-current={activeIndex === index}
-              />
-          ))}
-      </div>
+      </Carousel>
       
     </main>
   )

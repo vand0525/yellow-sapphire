@@ -1,76 +1,71 @@
-import { NavLink } from 'react-router-dom';
-import { useBooking } from '../../hooks/useBooking';
-import { Logo } from '../../components/Logo/Logo';
-import { Icon } from '../Icon/Icon';
-import styles from './HeaderDesktop.module.css'
+import { NavLink } from "react-router-dom";
+import { useBooking } from "../../hooks/useBooking";
+import { Logo } from "../../components/Logo/Logo";
+import { FULL_SCREEN_QUERY, useMediaQuery } from "../../hooks/useMediaQuery";
+import styles from "./HeaderDesktop.module.css";
+import { Button } from "../Button/Button";
+
+type NavigationItemProps = {
+  to: string;
+  label: string;
+  size: string;
+};
+
+function NavigationItem({ to, label, size }: NavigationItemProps) {
+  return (
+    <NavLink
+      className={`${size} ${styles["nav-item"]}`}
+      to={to}
+    >
+      <span>{label}</span>
+    </NavLink>
+  );
+}
 
 export function HeaderDesktop() {
   const { openBooking } = useBooking();
+  const isFullScreen = useMediaQuery(FULL_SCREEN_QUERY);
 
-return (
-    <header className={styles['header-container']}>
+  return (
+    <header className={styles["header-container"]}>
+      <nav
+        className={`page-container ${styles["nav-bar"]}`}
+        aria-label="Main navigation"
+      >
+        {isFullScreen ? (
+          <Logo variant="headerDesktop" />
+        ) : (
+          <Logo variant="iconOnly" />
+        )}
 
-        <NavLink to="/" className={styles['header-logo']}>
-          <Logo variant='headerDesktop'  />
-        </NavLink>
+        <div className={`${styles["nav-links"]} ${isFullScreen && styles["nav-links-full-screen"]}`}>
+          {[
+            { to: "/", label: "Home" },
+            { to: "/about", label: "About" },
+            { to: "/services", label: "Services" },
+            { to: "/testimonials", label: "Testimonials" },
+          ].map((item) => (
+            <NavigationItem
+              key={item.label}
+              to={item.to}
+              label={item.label}
+              size={
+                isFullScreen
+                  ? styles["nav-item-size-lg"]
+                  : styles["nav-item-size-md"]
+              }
+            />
+          ))}
+        </div>
 
-        <nav className={styles['pages-nav']} aria-label="Main navigation">
-          <NavLink 
-            to="/" 
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : 'none'
-            })}
-          >
-          Home
-          </NavLink>
-
-          <NavLink 
-            to="/about" 
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : 'none'
-            })}
-          >
-          About
-          </NavLink>
-
-          <NavLink 
-            to="/services" 
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : 'none'
-            })}
-          >
-          Services
-          </NavLink>
-
-          <NavLink 
-            to="/testimonials" 
-            style={({ isActive }) => ({
-              fontWeight: isActive ? 'bold' : 'normal',
-              borderBottom: isActive ? '5px solid #f8ab03' : 'none'
-            })}
-          >
-          Testimonials
-          </NavLink>
-        </nav>
-
-          <button
-            type="button"
-            className={styles['header-booking-btn']}
-            onClick={openBooking}
-          >
-            Book a Meeting
-            <Icon
-              name='send'
-              className={styles['booking-icon']}
-            >
-
-            </Icon>
-          </button>
-
-
+        <Button
+          variant="primary"
+          size="md"
+          action={openBooking}
+          label="Book a meeting"
+          icon="send"
+        />
+      </nav>
     </header>
   );
 }
