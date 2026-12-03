@@ -1,110 +1,56 @@
-/* BOOKING SECTION ========================================================== */
-.footer-booking-section{
-    display: flex;
-    background-color: var(--color-on-primary-container);
-    color: var(--color-primary-container);
-    padding: var(--space-12) var(--space-gutter);
-    gap: var(--space-8);
+.footer-booking-section {
+  background-color: var(--color-on-primary-container);
+  padding-block: var(--space-16);
 }
 
-    .footer-booking-title{
-        font-family: var(--font-display);
-        font-size: var(--text-display-medium-size);
-        line-height: var(--text-display-medium-line);
-        font-weight: 400;
-        margin-bottom: var(--space-3);
-    }
-    .footer-booking-description{
-        font-family: var(--font-body);
-        font-size: var(--text-headline-small-size);
-        line-height: var(--text-headline-small-line);
-    }
-
-    .footer-booking-btn{
-        display: flex;
-        align-items: center;
-        align-self: center;
-        cursor: pointer;
-        padding: var(--space-5) var(--space-8);
-        min-height: var(--size-button);
-        color: var(--color-on-primary);
-        font-family: var(--font-body);
-        font-size: var(--text-headline-small-size);
-        font-weight: 500;
-        line-height: var(--text-headline-small-line);
-        background-color: var(--color-primary);
-        border: none;
-        border-radius: var(--radius-md);
-        transition: var(--transition-normal)
-    } 
-
-        .footer-booking-btn:hover{
-            background-color: var(--color-secondary);
-        }
-
-        .footer-booking-btn:active{
-            box-shadow: var(--shadow-white-md);
-            background-color: var(--color-secondary);
-            scale: var(--scale-active);
-        }
-
-/* ================================================================================= */
-
-/*  BRAND / COPYRIGHT SECTION======================================================= */
-.footer-copyright-section{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    margin: var(--space-5) var(--space-0);
+.footer-booking-row {
+  box-sizing: border-box;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
 }
-    
-    .footer-logo{
-            transition: var(--transition-normal);
-            padding: var(--space-3) var(--space-4);
-            border-radius: var(--radius-lg);
-    }
-    .footer-logo:hover {
-        background-color: var(--color-secondary);
-    }
 
-    .footer-logo:hover > span {
-        color: var(--color-on-primary);
-    }
+.footer-booking-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-inline-size: 60ch;
+  min-inline-size: 0;
+  color: var(--color-primary-container);
+}
 
-    .footer-logo:active {
-        scale: var(--scale-active);
-        color: var(--color-on-primary);
-        box-shadow: var(--shadow-lg)
-    }
+.footer-booking-title {
+  margin: 0;
+  font-size: var(--text-display-medium-size);
+  line-height: var(--text-display-medium-line);
+}
 
-    .legal-nav{
-        display: flex;
-        flex: 1;
-        justify-content: end;
-        align-items: center;
-        gap: var(--space-12);
-        font-size: var(--text-title-large-size);
-        line-height: var(--text-title-large-line);
-    }
-        .legal-nav a{
-            text-decoration: none;
-            border-radius: 10px;
-            color: var(--color-secondary);
-            font-family: var(--font-body);
-            padding: var(--space-4) var(--space-5);
-            border-radius: var(--radius-lg);
-            transition: var(--transition-normal);
-        }
+.footer-booking-description {
+  margin: 0;
+  font-size: var(--text-title-large-size);
+  line-height: var(--text-title-large-line);
+}
 
-            .legal-nav > a:hover{
-                background-color: var(--color-secondary);
-                color: var(--color-on-primary);
-            }
-            .legal-nav > a:active{
-                box-shadow: var(--shadow-sm);
-                background-color: var(--color-secondary);
-                color: var(--color-on-primary);
-                scale: var(--scale-active);
-            }
-/* ================================================================================= */
+.footer-booking-row > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.footer-copyright-section {
+  background-color: var(--color-on-primary);
+  padding-block: var(--space-4);
+}
+
+.footer-copyright-row {
+  box-sizing: border-box;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-copyright {
+    color: var(--color-secondary);
+}

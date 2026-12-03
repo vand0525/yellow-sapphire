@@ -49,6 +49,15 @@
 }
 
 @media (hover: hover) {
+  .primary:hover,
+  .secondary:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--button-bg),
+      black var(--button-press-darken)
+    );
+  }
+
   .outline:hover {
     background-color: var(--outline-tint);
   }
