@@ -12,7 +12,7 @@ export const router = createBrowserRouter(
       path: '/',
       element: <AppLayout />,
       children: [
-        { index: true, element: <HomePage /> },
+        { index: true, element: <HomePage />, handle: { footer: false } },
         { path: 'about', element: <AboutPage /> },
         { path: 'services', element: <ServicesPage /> },
         { path: 'services/:slug', element: <ServiceDetailPage /> },
