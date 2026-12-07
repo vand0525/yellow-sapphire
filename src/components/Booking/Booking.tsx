@@ -11,21 +11,13 @@ type BookingProps = {
 export function Booking({ isDesktop, close }: BookingProps) {
   const { booking, loading, error } = useContent();
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+  const Layout = isDesktop ? BookingDesktop : BookingMobile;
 
-  if (error) {
-    return <p role="alert">{error}</p>;
-  }
-
-  if (!booking) {
-    return <p>Booking content not found.</p>;
-  }
-
-  return isDesktop ? (
-    <BookingDesktop content={booking} close={close} />
-  ) : (
-    <BookingMobile content={booking} close={close} />
+  return (
+    <Layout
+      content={loading || error ? null : booking}
+      status={loading ? 'Loading booking…' : error || 'Booking content not found.'}
+      close={close}
+    />
   );
 }

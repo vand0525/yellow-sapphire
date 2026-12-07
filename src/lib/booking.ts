@@ -7,5 +7,6 @@ export type Booking = {
   }[]
   closingTitle: string
   closingDescription: string
+  schedulingUrl?: string | null
   closingNote?: string | null
 }

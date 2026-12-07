@@ -53,6 +53,7 @@ export async function getContent(): Promise<Content> {
         closingTitle,
         closingDescription,
         closingNote,
+        schedulingUrl,
       },
       "services": *[_type == "service"] | order(_createdAt asc){
         _id,

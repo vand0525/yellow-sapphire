@@ -8,6 +8,7 @@ type ButtonProps = {
   label: string;
   icon?: IconName | null;
   fullWidth?: boolean;
+  disabled?: boolean;
 };
 
 export function Button({
@@ -17,6 +18,7 @@ export function Button({
   label,
   icon,
   fullWidth = false,
+  disabled = false,
 }: ButtonProps) {
   return (
     <button
@@ -25,6 +27,7 @@ export function Button({
         fullWidth ? ` ${styles.fullWidth}` : ""
       }`}
       onClick={action}
+      disabled={disabled}
     >
       <span className={styles.label}>{label}</span>
       {icon && (

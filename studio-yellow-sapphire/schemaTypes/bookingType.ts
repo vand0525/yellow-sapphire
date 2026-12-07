@@ -57,6 +57,12 @@ export const bookingType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'schedulingUrl',
+      title: 'Google Workspace Booking URL',
+      type: 'url',
+      validation: (Rule) => Rule.uri({scheme: ['https']}),
+    }),
+    defineField({
       name: 'closingNote',
       title: 'Closing Note',
       type: 'string',

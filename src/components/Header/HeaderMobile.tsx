@@ -45,6 +45,13 @@ export function HeaderMobile() {
     setIsOpen(false);
   }
 
+  function openBookingFromMenu() {
+    headerRef.current?.querySelector('button')?.focus();
+    setIsHeaderHidden(false);
+    closeMenu();
+    openBooking();
+  }
+
   useEffect(() => {
     let previousScroll = window.scrollY;
 
@@ -118,7 +125,7 @@ export function HeaderMobile() {
         <Button
           variant="primary"
           size="md"
-          action={openBooking}
+          action={openBookingFromMenu}
           label="Book a Meeting"
           icon="send"
           fullWidth
