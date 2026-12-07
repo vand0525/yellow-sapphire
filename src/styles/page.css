@@ -15,11 +15,6 @@ body {
   padding-inline: var(--space-gutter);
 }
 
-.page-container-mobile {
-  width: 100%;
-  padding-inline: var(--space-gutter);
-}
-
 .page-main {
   display: flex;
   flex: 1;
