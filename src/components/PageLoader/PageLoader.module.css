@@ -1,0 +1,45 @@
+.loader {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-gutter);
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 112px;
+  aspect-ratio: 1;
+}
+
+.mark::before,
+.mark::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: var(--border-width-strong) dashed var(--color-primary);
+  animation: rotate 3s linear infinite;
+}
+
+.mark::before {
+  inset: var(--space-3);
+}
+
+.mark::after {
+  inset: 0;
+  border-width: var(--border-width-thin);
+  animation-duration: 5s;
+  animation-direction: reverse;
+}
+
+@keyframes rotate {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark::before,
+  .mark::after {
+    animation: none;
+  }
+}

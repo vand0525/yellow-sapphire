@@ -11,6 +11,7 @@
 .mark {
   width: var(--logo-mark-width);
   height: var(--logo-mark-height);
+  object-fit: contain;
 }
 
 .wordmark {

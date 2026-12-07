@@ -28,7 +28,7 @@ export function Logo({ variant, className, ...rest }: LogoProps) {
         <img
           className={styles.mark}
           src={logoMark}
-          alt="Yellow Saphire Logo"
+          alt="Yellow Sapphire Logo"
         />
       </span>
     );

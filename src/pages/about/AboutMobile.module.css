@@ -76,6 +76,7 @@
 
 .founder-portrait {
   justify-self: start;
+  --image-shimmer-color: var(--color-primary);
   border-color: var(--color-primary);
 }
 
@@ -83,6 +84,7 @@
   justify-self: start;
   margin-block-start: var(--space-2);
   aspect-ratio: 4 / 3;
+  --image-shimmer-color: var(--color-secondary);
   border-color: var(--color-secondary);
 }
 

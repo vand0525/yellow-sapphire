@@ -40,8 +40,8 @@
     margin-bottom: var(--space-4);
     color: var(--color-secondary);
     font-family: var(--font-display);
-    font-size: var(--text-display-medium-size);
-    line-height: var(--text-display-line);
+    font-size: var(--text-display-large-size);
+    line-height: var(--text-display-large-line);
 }
 
 .services-intro p {
@@ -49,8 +49,8 @@
     color: var(--color-secondary);
     border-left: var(--space-1) solid var(--color-primary);
     padding-left: var(--space-3);
-    font-size: var(--text-body-xl-size);
-    line-height: var(--text-body-line);
+    font-size: var(--text-title-size);
+    line-height: var(--text-title-line);
 }
 
 /* For more accessibility */
@@ -121,12 +121,15 @@
                     object-fit: contain;
                 }
                 .major-service-image-0{
+                    --image-shimmer-color: var(--color-primary);
                     border: 1px solid var(--color-primary);
                 }
                 .major-service-image-1{
+                    --image-shimmer-color: var(--color-secondary);
                     border: 1px solid var(--color-secondary);
                 }
                 .major-service-image-2{
+                    --image-shimmer-color: var(--color-tertiary);
                     border: 1px solid var(--color-tertiary);
                 }
 

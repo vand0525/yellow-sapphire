@@ -1,3 +1,4 @@
+import { PageLoader } from '../../components/PageLoader/PageLoader';
 import { useOutletContext } from 'react-router-dom';
 import type { PageContext } from '../../app/types';
 import { useContent } from '../../providers/ContentProvider';
@@ -9,7 +10,7 @@ export function ServicesPage() {
   const { services, loading, error } = useContent();
 
   if (loading) {
-    return <p>Loading services...</p>;
+    return <PageLoader />;
   }
 
   if (error) {

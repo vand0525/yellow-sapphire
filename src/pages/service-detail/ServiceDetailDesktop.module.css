@@ -106,6 +106,7 @@
         }
             .whatWeDoImg{
                 width: 150px;
+                --image-shimmer-color: var(--color-primary);
                 border: var(--space-1p) solid var(--color-primary);
                 border-radius: var(--radius-md);
                 box-shadow: var(--shadow-lg);

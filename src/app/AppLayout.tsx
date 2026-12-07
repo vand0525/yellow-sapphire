@@ -2,11 +2,14 @@ import { Outlet, useLocation, useMatches } from 'react-router-dom';
 import { Header } from '../components/Header/Header';
 import { Footer } from '../components/Footer/Footer';
 import { IconButton } from '../components/IconButton/IconButton';
+import { PageLoader } from '../components/PageLoader/PageLoader';
 import { useEffect, useRef, useState } from 'react';
 import { DESKTOP_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { BookingProvider } from '../providers/BookingProvider';
 import { ContentProvider } from '../providers/ContentProvider';
 import type { PageContext, RouteHandle } from './types';
+
+const PREVIEW_PAGE_LOADER = false;
 
 export function AppLayout() {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
@@ -49,9 +52,15 @@ export function AppLayout() {
     <ContentProvider>
       <BookingProvider isDesktop={isDesktop}>
         <div className="page-shell" ref={pageShell}>
-          <Header isDesktop={isDesktop} />
-          <div className="page-main">
-            <Outlet context={{ isDesktop } satisfies PageContext} />
+          <div className="page-frame">
+            <Header isDesktop={isDesktop} />
+            <div className="page-main">
+              {PREVIEW_PAGE_LOADER ? (
+                <PageLoader />
+              ) : (
+                <Outlet context={{ isDesktop } satisfies PageContext} />
+              )}
+            </div>
           </div>
           {showFooter ? <Footer isDesktop={isDesktop} /> : null}
           {isDesktop && (

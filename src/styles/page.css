@@ -16,6 +16,16 @@ body {
   padding-inline: var(--space-gutter);
 }
 
+.page-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.page-frame:has([data-page-loading]) {
+  min-block-size: 100dvh;
+}
+
 .page-main {
   display: flex;
   flex: 1;

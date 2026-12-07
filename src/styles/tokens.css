@@ -105,6 +105,10 @@
   --shadow-downward-subtle: 0 2px 6px rgb(0 0 0 / 10%);
   --shadow-white-md: 0 0 12px rgba(255, 255, 255, 0.25);
 
+  --image-placeholder-pattern:
+    repeating-linear-gradient(45deg, transparent 0 7px, var(--image-grid-color, rgb(16 39 66 / 8%)) 7px 8px),
+    repeating-linear-gradient(-45deg, transparent 0 7px, var(--image-grid-color, rgb(16 39 66 / 8%)) 7px 8px);
+
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;

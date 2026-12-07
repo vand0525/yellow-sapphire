@@ -1,0 +1,47 @@
+.shimmer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: var(--shimmer-background, transparent);
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.shimmer[data-active="false"] {
+  opacity: 0;
+}
+
+.shimmer[data-active="false"]::after {
+  --image-grid-color: rgb(16 39 66 / 20%);
+  animation: none;
+  mask-position: 50% 0;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--image-placeholder-pattern), var(--shimmer-highlight, rgb(255 255 255 / 35%));
+  mask-image: linear-gradient(100deg, transparent 35%, black 50%, transparent 65%);
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  animation: sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from { mask-position: 100% 0; }
+  to { mask-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    transition: none;
+  }
+
+  .shimmer::after {
+    animation: none;
+    opacity: 0;
+  }
+}

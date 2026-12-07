@@ -22,10 +22,10 @@ export function ServicesDesktop({content} : Props) {
     <main className={styles['services-page']}>
       
       {/* SERVICE INTRO ======================================================================================================================= */}
-      <section className={`page-container ${styles['services-intro']}`}>
+      <header className={`page-container ${styles['services-intro']}`}>
         <h1>Our Services</h1>
         <p>Our core services focus on helping organizations embrace new opportunities, overcome challenges, and achieve meaningful results.</p>
-      </section>
+      </header>
 
       {/* SERVICES GRID ======================================================================================================================= */}
       {/* Major Services ---------------------------------------------------------------------------------------*/} 

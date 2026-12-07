@@ -1,5 +1,13 @@
 .hero-container {
+  --hero-gradient: linear-gradient(
+    to right,
+    rgb(174 200 230 / 90%) 0%,
+    rgb(174 200 230 / 22.5%) 100%
+  );
+
+  position: relative;
   background-color: var(--color-secondary-container);
+  background-image: var(--image-placeholder-pattern);
   background-position: right center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -7,17 +15,41 @@
   padding-block: var(--space-8);
 }
 
-.hero-container[data-has-image="true"] {
-  background-image:
-    linear-gradient(
-      to right,
-      rgb(174 200 230 / 90%) 0%,
-      rgb(174 200 230 / 22.5%) 100%
-    ),
-    var(--hero-image);
+.hero-container[data-has-image="true"],
+.hero-container[data-image-loading="true"] {
+  background-color: var(--color-background);
+  background-image: var(--hero-gradient);
+}
+
+.hero-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: inherit;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.hero-container[data-has-image="true"]::before {
+  background-image: var(--hero-gradient), var(--hero-image);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-container::before {
+    transition: none;
+  }
+}
+
+.image-preload {
+  display: none;
 }
 
 .text-content {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

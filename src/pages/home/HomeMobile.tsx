@@ -21,6 +21,7 @@ export function HomeMobile({ content }: Props) {
 
         <Image
           src={content.imageUrl}
+          shimmerColor="var(--color-primary)"
           alt=""
           className={styles["hero-image"]}
         />
