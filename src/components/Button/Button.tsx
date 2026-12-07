@@ -3,7 +3,7 @@ import styles from "./Button.module.css";
 
 type ButtonProps = {
   variant: "primary" | "secondary" | "outline";
-  size: "md" | "lg";
+  size: "sm" | "md" | "lg";
   action: () => void;
   label: string;
   icon?: IconName | null;

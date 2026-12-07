@@ -32,6 +32,7 @@
 
 /* MAJOR Services titles ========================================================== */
 .services-intro {
+    padding-block-start: var(--space-8);
     margin-bottom: var(--space-12)
 }
 
@@ -44,6 +45,7 @@
 }
 
 .services-intro p {
+    max-width: 640px;
     color: var(--color-secondary);
     border-left: var(--space-1) solid var(--color-primary);
     padding-left: var(--space-3);
@@ -52,8 +54,7 @@
 }
 
 /* For more accessibility */
-.major-service-card:focus-visible,
-.minor-service-card:focus-visible {
+.major-service-card:focus-visible {
     outline: var(--space-1) solid var(--color-secondary);
     outline-offset: var(--space-1);
 }
@@ -61,12 +62,25 @@
 
 
 
+.major-learn-link {
+    display: inline-flex;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width-strong) solid currentColor;
+    border-radius: var(--radius-sm);
+    align-items: center;
+    align-self: flex-end;
+    gap: var(--space-2);
+    margin-block-start: auto;
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
 /* Major Services ================================================================= */
 .major-services-grid{
     display: flex;
     flex-direction: column;
     gap: var(--space-10);
-    margin-bottom: var(--space-20);
+    margin-bottom: var(--space-12);
 }
 
 
@@ -81,11 +95,11 @@
         transition: var(--transition-normal);
         background-color: var(--color-on-primary);
     }
-    .major-service-card:hover{
+    a.major-service-card:hover{
         scale: var(--scale-hover);
         box-shadow: var(--shadow-lg);
     }
-    .major-service-card:active{
+    a.major-service-card:active{
         background-color: var(--color-surface-active);
         scale: var(--scale-active);
     }
@@ -139,133 +153,24 @@
                     background-color: var(--color-tertiary);
                 }
                 
-                .major-learn-link{
-                    display: flex;
-                    justify-content: flex-end;
-                    align-items: center;
-                    align-self: flex-end;
-                    text-decoration: none;
-                    gap: var(--space-3);
-                    padding: var(--space-2) var(--space-4);
-                    border: var(--space-1) solid var(--color-secondary);
-                    border-radius: var(--radius-md);
-                    color: var(--color-secondary);
-                    font-family: var(--font-body);
-                    font-size: var(--text-body-size);
-                    font-weight: bold;
-                    margin-top: var(--space-5);
-                    transition:  var(--transition-fast);
-                }
-                .major-learn-link:hover{
-                    background-color: var(--color-secondary);
-                    color: var(--color-on-primary);
-                }
+
 /* ================================================================================= */
 
 
 
-/* MINOR Services titles ========================================================== */
-.minor-service-header{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-5);
-    margin-bottom: var(--space-6);
-}
-    .minor-service-header h1{
-        color: var(--color-secondary);
-        font-family: var(--font-display);
-        font-size: var(--text-display-medium-size);
-        line-height: var(--text-display-line);
-    }
-    .minor-service-header span{
-        flex: 1;
-        background-color: var(--color-secondary);
-        height: var(--space-1);
-        width: fit-content;
-    }
-/* ================================================================================ */
-
-
-
-/* Minor Services ================================================================== */
-.minor-services-grid{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: var(--space-10);
-    margin-bottom: var(--space-20);
+.minor-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
 }
 
-    .minor-service-card{
-        display: flex;
-        flex: 1 1 30%;
-        flex-direction: column;
-        position: relative;
-        text-decoration: none;
-        border: 1px solid var(--color-outline);
-        border-radius: var(--radius-lg);
-        background-color: var(--color-on-primary);
-        box-shadow: var(--shadow-md);
-        transition: var(--transition-normal);
-        overflow: hidden;
-    }
+.minor-services-grid[data-wide="true"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 
-    .minor-service-card:hover{
-        scale: var(--scale-hover);
-        box-shadow: var(--shadow-lg);
-    }
-
-    .minor-service-card:active{
-        background-color: var(--color-surface-active);
-        scale: var(--scale-active);
-    }
-
-        .minor-service-accent{
-            background-color: var(--color-outline);
-            height: var(--space-6);
-        }
-
-        .minor-service-information{
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-evenly;
-            padding: var(--space-8) var(--space-6);
-
-        }
-
-            .minor-service-information p{
-                display: -webkit-box;
-                -webkit-line-clamp: 4; 
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-                
-                .minor-learn-link{
-                    display: flex;
-                    justify-content: flex-end;
-                    margin-top: var(--space-10);
-                    text-decoration: none;
-                    align-items: center;
-                    align-self: flex-end;
-                    gap: var(--space-3);
-                    padding: var(--space-2) var(--space-4);
-                    border: var(--space-1) solid var(--color-outline);
-                    border-radius: var(--radius-md);
-                    font-family: var(--font-body);
-                    font-size: var(--text-body-size);
-                    font-weight: bold;
-                    color: var(--color-outline);
-                    line-height: var(--text-label-line);
-                    transition: var(--transition-fast);
-                }
-                .minor-learn-link:hover{
-                    background-color: var(--color-outline);
-                    color: var(--color-on-primary);
-                }
-/* ================================================================================= */
+.other-services {
+    padding-block-end: var(--space-section);
+}
 
 /* Responsive adjustments ---------------------------------------------------------- */
 @media (max-width: 850px) {

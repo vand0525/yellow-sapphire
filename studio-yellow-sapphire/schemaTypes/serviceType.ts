@@ -24,7 +24,7 @@ export const serviceType = defineType({                             // export it
                 source: 'name',
                 maxLength: 96,
             },
-            validation: (Rule) => Rule.required(),
+            description: 'Leave empty for a service card without a detail page.',
         }),
         defineField({
             name: 'description',
@@ -41,6 +41,12 @@ export const serviceType = defineType({                             // export it
                 hotspot: true,                                      // Allow cropping before validation
             }
         }), 
+        defineField({
+            name: 'heroImage',
+            title: 'Service Hero Image',
+            type: 'image',
+            options: {hotspot: true},
+        }),
         defineField({
             name: 'category',                                       // Service category is crutial here
             title: 'Service Category',                              

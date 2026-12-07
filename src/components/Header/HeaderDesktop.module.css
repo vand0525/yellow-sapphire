@@ -1,6 +1,9 @@
 /* GLOBAL HEADER CSS ============================================= */
 .header-container {
+  position: relative;
+  z-index: 1;
   background-color: var(--color-on-primary);
+  box-shadow: var(--shadow-downward-subtle);
   padding-block: var(--space-6);
 }
 

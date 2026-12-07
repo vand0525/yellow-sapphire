@@ -61,6 +61,7 @@ export async function getContent(): Promise<Content> {
         description,
         category,
         "imageUrl": image.asset->url,
+        "heroImageUrl": heroImage.asset->url,
         whatWeDoDescription,
         whatWeDo[]{
           _key,

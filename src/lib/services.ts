@@ -1,10 +1,11 @@
 export type Service = {
   _id: string
   name: string
-  slug: string
+  slug?: string | null
   description: string
   category: 'major' | 'minor'
   imageUrl?: string | undefined
+  heroImageUrl?: string | null
   whatWeDoDescription?: string
   whatWeDo?: {
     _key: string

@@ -1,5 +1,5 @@
 import styles from './ServiceDetailMobile.module.css';
-import { images } from '../../assets/images';
+import { PageHero } from '../../components/PageHero/PageHero';
 import { Carousel } from '../../components/Carousel/Carousel';
 import { Image } from '../../components/Image/Image';
 import { Icon } from '../../components/Icon/Icon'
@@ -19,22 +19,12 @@ export function ServiceDetailMobile({content} : Props) {
 
   return (
     <main className={styles.ServiceDetailMobile}> 
-      {/* serviceDetailsHero ------------------------------------------------------------------------- */}
-      <section className={styles.serviceDetailsHero}>
-        <img 
-          className={styles.serviceDetailsImg} 
-          src={images.serviceDetailHero} 
-          alt="" 
-        />
-
-        <div className={styles.heroContent}>
-          <h1>Responsible AI Adoption</h1>
-          <p> Adopt AI with confidence through practical guidance
-              that prioritizes responsible innovation, security, and
-              your business goals.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={service.name}
+        description={service.description}
+        imageUrl={service.heroImageUrl}
+        isDesktop={false}
+      />
 
       {/* whatWeDoSection -------------------------------------------------------------------------- */}
       <section className={styles.whatWeDoSection}>

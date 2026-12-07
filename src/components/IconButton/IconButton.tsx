@@ -8,6 +8,7 @@ type IconButtonProps = {
   action: () => void;
   label: string;
   expanded?: boolean;
+  className?: string;
 };
 
 export function IconButton({
@@ -17,11 +18,12 @@ export function IconButton({
   action,
   label,
   expanded,
+  className,
 }: IconButtonProps) {
   return (
     <button
       type="button"
-      className={`${styles.button} ${styles[variant]}`}
+      className={[styles.button, styles[variant], className].filter(Boolean).join(" ")}
       onClick={action}
       aria-label={label}
       aria-expanded={expanded}

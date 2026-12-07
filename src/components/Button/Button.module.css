@@ -62,6 +62,14 @@
     background-color: var(--outline-tint);
   }
 }
+.sm {
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  font-weight: 600;
+}
+
 .md {
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);

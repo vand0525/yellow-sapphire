@@ -1,9 +1,11 @@
+import { PageSection } from '../../components/PageSection/PageSection';
+import { OtherServiceCard } from './OtherServiceCard';
 import styles from './ServicesMobile.module.css'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import type { Service} from '../../lib/services';
 import { Carousel } from '../../components/Carousel/Carousel'
 import { Image } from '../../components/Image/Image'
-import { Icon } from '../../components/Icon/Icon'
+import { Button } from '../../components/Button/Button'
 
 
 type Props = {
@@ -11,12 +13,16 @@ type Props = {
 }
 
 export function ServicesMobile({content} : Props) {
+  const navigate = useNavigate();
+
+  const otherServices = content.filter((service) => service.category === 'minor');
+
   return (
     <main className={styles['services-page']}>
       
       {/* SERVICE INTRO ======================================================================================================================= */}
-      <section className={styles['services-intro']}>
-        <h1>Our Services.</h1>
+      <section className={`page-container ${styles['services-intro']}`}>
+        <h1>Our Services</h1>
         <p>Our core services focus on helping organizations embrace new opportunities, overcome challenges, and achieve meaningful results.</p>
       </section>
 
@@ -26,8 +32,7 @@ export function ServicesMobile({content} : Props) {
         {content
           .filter((service) => service.category === 'major')                // Filter out minor services
           .map((service, index) =>                                          // map major services then render
-            <Link
-              to={`/services/${service.slug}`}
+            <article
               className={`
                 ${styles['major-service-card']} 
                 ${styles[`major-service-card-${index}`]}
@@ -62,47 +67,33 @@ export function ServicesMobile({content} : Props) {
                 <div className={styles['major-service-information']}>
                   <h2 className={styles['service-title']}>{service.name}</h2>
                   <p className={styles['service-description']}>{service.description}</p>
-                  <span className={styles['major-learn-link']}>
-                    Learn More
-                    <Icon name="info"></Icon>
-                  </span>
+                  {service.slug && <Button
+                    variant="outline"
+                    size="sm"
+                    label="Learn More"
+                    icon="info"
+                    action={() => navigate(`/services/${service.slug}`)}
+                  />}
                 </div>
 
 
 
-            </Link>                                                                                 
+            </article>
           )}
       </section>
 
 
-      {/* Minor Services -----------------------------------------------------------------------------------------*/} 
-      <div className={styles['minor-service-header']}>
-          <h1>Other Services</h1>
-          <span></span>
-      </div>
-
-      <Carousel className={styles['minor-services-grid']}>
-        {content
-          .filter((service) => service.category === 'minor')
-          .map((service) =>
-            <Link
-            to={`/services/${service.slug}`}
-            className={styles['minor-service-card']}
-            key={service._id}>
-                <div className={styles['minor-service-accent']} aria-hidden="true"></div>
-                <div className={styles['minor-service-information']}>
-
-                  <h2 className={styles['service-title']}>{service.name}</h2>
-                  <p className={styles['service-description']}>{service.description}</p>
-                  <span className={styles['minor-learn-link']}>
-                    Learn More
-                    <Icon name="info"></Icon>
-                  </span>
-
-                </div>
-            </Link>
-          )}
-      </Carousel>
+      {otherServices.length > 0 && (
+        <div className={styles["other-services"]}>
+          <PageSection title="Other Services" isDesktop={false} headingClassName="page-container">
+            <Carousel className={styles['minor-services-grid']}>
+              {otherServices.map((service) => (
+                <OtherServiceCard key={service._id} service={service} isDesktop={false} />
+              ))}
+            </Carousel>
+          </PageSection>
+        </div>
+      )}
     </main>
     )
   }

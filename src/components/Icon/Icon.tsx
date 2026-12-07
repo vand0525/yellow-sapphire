@@ -1,5 +1,6 @@
 import type { SVGProps } from 'react';
 import {
+  ArrowUp,
   Award,
   BookOpen,
   CalendarDays,
@@ -27,6 +28,7 @@ import {
 import styles from './Icon.module.css';
 
 const iconMap = {
+  arrowUp: ArrowUp,
   heartPulse: HeartPulse,
   landmark: Landmark,
   shoppingBag: ShoppingBag,

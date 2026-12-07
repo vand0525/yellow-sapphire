@@ -1,3 +1,6 @@
+import { FULL_SCREEN_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
+import { PageSection } from '../../components/PageSection/PageSection';
+import { OtherServiceCard } from './OtherServiceCard';
 import styles from './ServicesDesktop.module.css'                   
 import { Link } from 'react-router-dom'
 import type { Service} from '../../lib/services';
@@ -10,28 +13,27 @@ type Props = {
 }
 
 export function ServicesDesktop({content} : Props) {
+  const isWide = useMediaQuery(FULL_SCREEN_QUERY);
   
+
+  const otherServices = content.filter((service) => service.category === 'minor');
 
   return (
     <main className={styles['services-page']}>
       
       {/* SERVICE INTRO ======================================================================================================================= */}
-      <section className={styles['services-intro']}>
-        <h1>Our Services. (desktop)</h1>
+      <section className={`page-container ${styles['services-intro']}`}>
+        <h1>Our Services</h1>
         <p>Our core services focus on helping organizations embrace new opportunities, overcome challenges, and achieve meaningful results.</p>
       </section>
 
       {/* SERVICES GRID ======================================================================================================================= */}
       {/* Major Services ---------------------------------------------------------------------------------------*/} 
-      <section className={styles['major-services-grid']}>
+      <section className={`page-container ${styles['major-services-grid']}`}>
         {content
           .filter((service) => service.category === 'major')                // Filter out minor services
-          .map((service, index) =>                                          // map major services then render
-            <Link
-              to={`/services/${service.slug}`}
-              className={styles['major-service-card']}
-              key={service._id}>
-
+          .map((service, index) => {
+              const cardContent = <>
                 <span 
                   className={`
                     ${styles['major-service-number']} 
@@ -52,47 +54,33 @@ export function ServicesDesktop({content} : Props) {
                 <div className={styles['major-service-information']}>
                   <h2 className={styles['service-title']}>{service.name}</h2>
                   <p className={styles['service-description']}>{service.description}</p>
-                  <span className={styles['major-learn-link']}>
+                  {service.slug && <span className={styles['major-learn-link']}>
                     Learn More
-                    <Icon name="info"></Icon>
-                  </span>
+                    <Icon name="info" size="sm" />
+                  </span>}
                 </div>
-
-
-
-            </Link>                                                                                 
-          )}
+              </>;
+              const className = styles['major-service-card'];
+              return service.slug ? (
+                <Link key={service._id} className={className} to={`/services/${service.slug}`}>{cardContent}</Link>
+              ) : (
+                <article key={service._id} className={className}>{cardContent}</article>
+              );
+          })}
       </section>
 
 
-      {/* Minor Services -----------------------------------------------------------------------------------------*/} 
-      <div className={styles['minor-service-header']}>
-          <h1>Other Services</h1>
-          <span></span>
-      </div>
-
-      <section className={styles['minor-services-grid']}>
-        {content
-          .filter((service) => service.category === 'minor')                       // Filter out major services
-          .map((service) =>                                                        // map minor services then render                                                  
-            <Link
-            to={`/services/${service.slug}`} 
-            className={styles['minor-service-card']}
-            key={service._id}>
-                <div className={styles['minor-service-accent']} aria-hidden="true"></div>
-                <div className={styles['minor-service-information']}>
-
-                  <h2 className={styles['service-title']}>{service.name}</h2>
-                  <p className={styles['service-description']}>{service.description}</p>
-                  <span className={styles['minor-learn-link']}>
-                    Learn More
-                    <Icon name="info"></Icon>
-                  </span>
-
-                </div>
-            </Link>                                                                              
-          )}
-      </section>
+      {otherServices.length > 0 && (
+        <div className={`page-container ${styles["other-services"]}`}>
+          <PageSection title="Other Services" isDesktop={true}>
+            <div className={styles['minor-services-grid']} data-wide={isWide}>
+              {otherServices.map((service) => (
+                <OtherServiceCard key={service._id} service={service} isDesktop={true} />
+              ))}
+            </div>
+          </PageSection>
+        </div>
+      )}
     </main>
     )
   }

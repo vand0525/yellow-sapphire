@@ -1,7 +1,8 @@
 import { Outlet, useLocation, useMatches } from 'react-router-dom';
 import { Header } from '../components/Header/Header';
 import { Footer } from '../components/Footer/Footer';
-import { useEffect } from 'react';
+import { IconButton } from '../components/IconButton/IconButton';
+import { useEffect, useRef, useState } from 'react';
 import { DESKTOP_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { BookingProvider } from '../providers/BookingProvider';
 import { ContentProvider } from '../providers/ContentProvider';
@@ -9,6 +10,8 @@ import type { PageContext, RouteHandle } from './types';
 
 export function AppLayout() {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const pageShell = useRef<HTMLDivElement>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const { pathname } = useLocation();
   const matches = useMatches();
   const showFooter = matches.every(
@@ -23,15 +26,48 @@ export function AppLayout() {
       });
   }, [pathname]);
 
+  useEffect(() => {
+    if (!isDesktop) return;
+
+    const header = pageShell.current?.querySelector('header');
+    if (!header) return;
+
+    function updateBackToTop() {
+      setShowBackToTop(window.scrollY >= 4 * (header?.offsetHeight ?? 0));
+    }
+
+    updateBackToTop();
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('resize', updateBackToTop);
+    return () => {
+      window.removeEventListener('scroll', updateBackToTop);
+      window.removeEventListener('resize', updateBackToTop);
+    };
+  }, [isDesktop, pathname]);
+
   return (
     <ContentProvider>
       <BookingProvider isDesktop={isDesktop}>
-        <div className="page-shell">
+        <div className="page-shell" ref={pageShell}>
           <Header isDesktop={isDesktop} />
           <div className="page-main">
             <Outlet context={{ isDesktop } satisfies PageContext} />
           </div>
           {showFooter ? <Footer isDesktop={isDesktop} /> : null}
+          {isDesktop && (
+            <IconButton
+              className={showBackToTop ? 'back-to-top back-to-top-visible' : 'back-to-top'}
+              variant="primary"
+              icon="arrowUp"
+              label="Back to top"
+              action={() => window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
+              })}
+            />
+          )}
         </div>
       </BookingProvider>
     </ContentProvider>
