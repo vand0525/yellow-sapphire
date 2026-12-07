@@ -133,6 +133,7 @@
     max-width: 400px;
     align-self: flex-start;
     height: 200px;
+    border-radius: var(--radius-sm);
     background-color: var(--color-on-primary);
     box-shadow: var(--shadow-lg);
     box-sizing: border-box;

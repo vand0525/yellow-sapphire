@@ -111,6 +111,7 @@
         }
                 .major-service-image{
                     width: 300px;
+                    border-radius: var(--radius-sm);
                     margin-right: var(--space-12);
                     padding: var(--space-6) var(--space-8);
                     box-shadow: var(--shadow-lg);
