@@ -1,2 +1,6 @@
-.root {
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-block: var(--space-section);
 }

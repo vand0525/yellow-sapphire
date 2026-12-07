@@ -3,7 +3,6 @@ import type { PageContext } from '../../app/types';
 import { useContent } from '../../providers/ContentProvider';
 import { AboutDesktop } from './AboutDesktop';
 import { AboutMobile } from './AboutMobile';
-import './AboutPage.module.css';
 
 export function AboutPage() {
   const { isDesktop } = useOutletContext<PageContext>();
