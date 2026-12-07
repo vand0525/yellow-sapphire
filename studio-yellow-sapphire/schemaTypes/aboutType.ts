@@ -19,6 +19,11 @@ export const aboutType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'heroImage',
+      title: 'Hero Image',
+      type: 'image',
+    }),
+    defineField({
       name: 'founder',
       title: 'Founder',
       type: 'object',

@@ -24,6 +24,7 @@ export async function getContent(): Promise<Content> {
       "about": *[_id == "about"][0]{
         headline,
         description,
+        "heroImageUrl": heroImage.asset->url,
         founder{
           name,
           roles,

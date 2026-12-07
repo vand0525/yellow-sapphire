@@ -5,7 +5,6 @@
 
 .footer-booking-row {
   box-sizing: border-box;
-  margin-inline: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -45,7 +44,6 @@
 
 .footer-copyright-row {
   box-sizing: border-box;
-  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;

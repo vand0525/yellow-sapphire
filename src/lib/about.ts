@@ -1,6 +1,7 @@
 export type About = {
   headline: string
   description: string
+  heroImageUrl?: string | null
   founder: {
     name: string
     roles: string[]

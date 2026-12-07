@@ -1,0 +1,51 @@
+.hero-container {
+  background-color: var(--color-secondary-container);
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--color-on-secondary-container);
+  padding-block: var(--space-8);
+}
+
+.hero-container[data-has-image="true"] {
+  background-image:
+    linear-gradient(
+      to right,
+      rgb(174 200 230 / 90%) 0%,
+      rgb(174 200 230 / 22.5%) 100%
+    ),
+    var(--hero-image);
+}
+
+.text-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.text-content > h1 {
+  font-size: var(--text-headline-large-size);
+  line-height: var(--text-headline-large-line);
+}
+
+.hero-container[data-layout="desktop"] {
+  background-position: center;
+  padding-block: 124px;
+}
+
+.hero-container[data-layout="desktop"] .text-content {
+  width: 60%;
+  gap: var(--space-6);
+}
+
+.hero-container[data-layout="desktop"] .text-content > h1 {
+  font-size: var(--text-display-size);
+  line-height: var(--text-display-line);
+}
+
+.hero-container[data-layout="desktop"] .text-content > p {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid currentColor;
+  font-size: var(--text-title-size);
+  line-height: var(--text-title-line);
+}

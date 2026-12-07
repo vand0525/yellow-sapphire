@@ -1,4 +1,5 @@
 import { Image } from '../../components/Image/Image';
+import { PageHero } from '../../components/PageHero/PageHero';
 import type { About } from '../../lib/about';
 import styles from './AboutDesktop.module.css';
 
@@ -8,10 +9,14 @@ type Props = {
 
 export function AboutDesktop({ content }: Props) {
   return (
-    <main className={styles.root}>
-      <h1>{content.headline}</h1>
-      <p>{content.description}</p>
-
+    <main>
+      <PageHero 
+        title={content.headline} 
+        description={content.description}
+        imageUrl={content.heroImageUrl}
+        isDesktop={true}
+      />
+      
       <section>
         <Image
           src={content.founder.portraitUrl}
