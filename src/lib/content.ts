@@ -39,6 +39,7 @@ export async function getContent(): Promise<Content> {
           _key,
           title,
           description,
+          iconName,
           "imageUrl": image.asset->url,
         },
       },

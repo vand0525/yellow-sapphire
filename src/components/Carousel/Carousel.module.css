@@ -12,6 +12,15 @@
     min-width: 0;
 }
 
+.carouselContent[data-scrollable="false"] {
+    overflow: visible;
+    scroll-snap-type: none;
+}
+
+.carouselContent[data-scrollable="false"] > .carouselCard {
+    flex-basis: 100%;
+}
+
 .carousel-section {
     width: 100%;
     min-width: 0;

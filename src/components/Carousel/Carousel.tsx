@@ -37,6 +37,7 @@ export function Carousel({ children, className, resetKey }: CarouselProps) {
   });
 
   const slideCount = slides?.length ?? 0;
+  const hasMultipleSlides = slideCount > 1;
 
   useEffect(() => {
     resetCarousel();
@@ -46,13 +47,14 @@ export function Carousel({ children, className, resetKey }: CarouselProps) {
     <>
       <div
         className={[styles.carouselContent, className].filter(Boolean).join(' ')}
+        data-scrollable={hasMultipleSlides}
         ref={carouselRef}
-        onScroll={handleScroll}
+        onScroll={hasMultipleSlides ? handleScroll : undefined}
       >
         {slides}
       </div>
 
-      {slideCount > 0 && (
+      {hasMultipleSlides && (
         <div className={styles['carousel-section']}>
           {Array.from({ length: slideCount }, (_, index) => (
             <button

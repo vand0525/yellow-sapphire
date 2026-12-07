@@ -90,8 +90,29 @@ export const aboutType = defineType({
           type: 'object',
           fields: [
             defineField({
+              name: 'iconName',
+              title: 'Built-in Icon',
+              type: 'string',
+              options: {
+                list: [
+                  {title: 'Shield with checkmark', value: 'shieldCheck'},
+                  {title: 'Wrench', value: 'wrench'},
+                  {title: 'Award', value: 'award'},
+                  {title: 'Handshake', value: 'handshake'},
+                  {title: 'Lightbulb', value: 'lightbulb'},
+                  {title: 'Target', value: 'target'},
+                  {title: 'Open book', value: 'bookOpen'},
+                  {title: 'Team', value: 'users'},
+                  {title: 'Compass', value: 'compass'},
+                  {title: 'Lock', value: 'lockKeyhole'},
+                  {title: 'Growth chart', value: 'chartNoAxesCombined'},
+                ],
+              },
+            }),
+            defineField({
               name: 'image',
-              title: 'Icon',
+              title: 'Custom Icon Image',
+              description: 'If supplied, this image takes priority over the built-in icon.',
               type: 'image',
               options: {hotspot: true},
             }),

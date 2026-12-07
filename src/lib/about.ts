@@ -1,3 +1,5 @@
+import type { IconName } from '../components/Icon/Icon'
+
 export type About = {
   headline: string
   description: string
@@ -16,6 +18,7 @@ export type About = {
     _key: string
     title: string
     description: string
+    iconName?: IconName | null
     imageUrl?: string | null
   }[]
 }

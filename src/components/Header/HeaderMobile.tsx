@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useBooking } from "../../providers/BookingProvider";
 import { Logo } from "../../components/Logo/Logo";
@@ -34,7 +34,8 @@ function NavigationItem({ to, label, onClick }: NavigationItemProps) {
 export function HeaderMobile() {
   const { openBooking } = useBooking();
   const [isOpen, setIsOpen] = useState(false);
-  const [scrollDirection, setScrollDirection] = useState<"up" | "down">("up");
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   function toggleMenu() {
     setIsOpen((open) => !open);
@@ -49,11 +50,12 @@ export function HeaderMobile() {
 
     function handleScroll() {
       const currentScroll = window.scrollY;
+      const headerHeight = headerRef.current?.offsetHeight ?? 0;
 
-      if (currentScroll > previousScroll) {
-        setScrollDirection("down");
-      } else if (currentScroll < previousScroll) {
-        setScrollDirection("up");
+      if (currentScroll <= headerHeight) {
+        setIsHeaderHidden(false);
+      } else if (currentScroll !== previousScroll) {
+        setIsHeaderHidden(currentScroll > previousScroll);
       }
 
       previousScroll = currentScroll;
@@ -64,7 +66,7 @@ export function HeaderMobile() {
   }, []);
 
   const headerClassName =
-    scrollDirection === "down" && !isOpen
+    isHeaderHidden && !isOpen
       ? `${styles["header-container"]} ${styles["header-hidden"]}`
       : styles["header-container"];
 
@@ -74,7 +76,7 @@ export function HeaderMobile() {
 
   return (
     <>
-      <header className={`page-container ${headerClassName}`}>
+      <header ref={headerRef} className={`page-container ${headerClassName}`}>
         <Logo variant="headerMobile" />
 
         <IconButton

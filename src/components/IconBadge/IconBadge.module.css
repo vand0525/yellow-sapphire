@@ -1,0 +1,20 @@
+.badge {
+  display: grid;
+  place-items: center;
+  width: var(--icon-badge-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  box-shadow: var(--shadow-centered);
+}
+
+.badge > svg {
+  width: 70%;
+  height: 70%;
+}
+
+.badge img {
+  object-fit: contain;
+}

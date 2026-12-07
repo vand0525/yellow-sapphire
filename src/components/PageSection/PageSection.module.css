@@ -12,7 +12,7 @@
   content: '';
   flex: 1;
   min-inline-size: var(--space-4);
-  border-block-start: 2px solid currentColor;
+  border-block-start: var(--border-width-strong) solid currentColor;
 }
 
 .section-container[data-layout="desktop"] .section-heading {
