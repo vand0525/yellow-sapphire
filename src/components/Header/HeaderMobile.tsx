@@ -100,6 +100,7 @@ export function HeaderMobile() {
         className={menuClassName}
         aria-label="Main navigation"
         inert={!isOpen}
+        data-mobile-nav-open={isOpen ? '' : undefined}
       >
         <div className={styles["nav-links"]}>
           {navigationItems.map(({ to, label }) => (

@@ -1,6 +1,50 @@
-.root {
+.home-page {
+  background-image: url("../../assets/home-swoops-desktop.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  flex: 1;
+  padding-block-start: clamp(64px, 23vh, 248px);
 }
 
-.hero {
-  max-width: 320px;
+.content-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-12);
+  margin-inline: auto;
+}
+
+.left-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 500px;
+  color: var(--color-secondary);
+}
+
+.left-container p {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid currentColor;
+  font-size: var(--text-title-size);
+  line-height: var(--text-title-line);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.hero-image {
+  justify-self: center;
+  width: 100%;
+  max-width: 550px;
+  aspect-ratio: 11 / 8;
+  overflow: visible;
+}
+
+.hero-image img {
+  object-fit: contain;
+  scale: 1.6;
 }

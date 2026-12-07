@@ -1,4 +1,9 @@
-.root {
+.home-page {
+  background-image: url("../../assets/home-swoops-mobile.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  flex: 1;
 }
 
 .hero {

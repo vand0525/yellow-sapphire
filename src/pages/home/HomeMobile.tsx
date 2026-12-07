@@ -8,7 +8,7 @@ type Props = {
 
 export function HomeMobile({ content }: Props) {
   return (
-    <main className={styles.root}>
+    <main className={styles["home-page"]}>
       <h1>{content.headline}</h1>
       <p>{content.description}</p>
       <Image

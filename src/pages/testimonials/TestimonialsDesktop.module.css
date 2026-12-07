@@ -1,8 +1,10 @@
 .root {
 }
-main{
+
+/* This style was leaking into main elements across all pages*/
+/* main{
     margin-bottom: var(--space-20);
-}
+} */
 
 /* Terstimonials Header =============================================== */
 .TestimonialHeader{
