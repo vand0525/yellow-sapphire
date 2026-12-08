@@ -32,12 +32,12 @@
 
 /* MAJOR Services titles ========================================================== */
 .services-intro {
-    padding-block-start: var(--space-8);
+    padding-block-start: var(--space-section);
     margin-bottom: var(--space-12)
 }
 
 .services-intro h1 {
-    margin-bottom: var(--space-4);
+    margin-block-end: var(--space-6);
     color: var(--color-secondary);
     font-family: var(--font-display);
     font-size: var(--text-display-large-size);
@@ -47,7 +47,7 @@
 .services-intro p {
     max-width: 640px;
     color: var(--color-secondary);
-    border-left: var(--space-1) solid var(--color-primary);
+    border-inline-start: var(--border-width-strong) solid var(--color-primary);
     padding-left: var(--space-3);
     font-size: var(--text-title-size);
     line-height: var(--text-title-line);

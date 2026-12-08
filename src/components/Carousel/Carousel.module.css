@@ -25,6 +25,7 @@
     width: 100%;
     min-width: 0;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-2);
 }
@@ -39,21 +40,22 @@
 
 .dot,
 .activeDot {
-    width: var(--space-3);
-    height: var(--space-3);
+    width: var(--carousel-dot-target, var(--space-3));
+    height: var(--carousel-dot-target, var(--space-3));
     padding: 0;
     border-radius: 50%;
     border: none;
     cursor: pointer;
     transition: var(--transition-fast);
+    background: radial-gradient(circle, var(--dot-color) 0 6px, transparent 6px);
 }
 
 .dot {
-    background-color: var(--color-outline);
+    --dot-color: var(--carousel-dot-color, var(--color-outline));
 }
 
 .activeDot {
-    background-color: var(--color-primary);
+    --dot-color: var(--color-primary);
 }
 
 .dot:active,

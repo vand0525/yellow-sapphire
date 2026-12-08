@@ -8,6 +8,7 @@ type IconButtonProps = {
   action: () => void;
   label: string;
   expanded?: boolean;
+  controls?: string;
   className?: string;
 };
 
@@ -18,6 +19,7 @@ export function IconButton({
   action,
   label,
   expanded,
+  controls,
   className,
 }: IconButtonProps) {
   return (
@@ -27,6 +29,7 @@ export function IconButton({
       onClick={action}
       aria-label={label}
       aria-expanded={expanded}
+      aria-controls={controls}
     >
       {expandedIcon ? (
         <span

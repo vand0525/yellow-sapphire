@@ -17,7 +17,9 @@ export function useCarousel<T extends HTMLElement = HTMLDivElement>() {
 
     carousel.scrollTo({
       left: position,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
     });
   }
 

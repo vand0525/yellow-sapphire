@@ -15,9 +15,10 @@ type CarouselProps = {
   children: ReactNode;
   className?: string;
   resetKey?: string | number;
+  label?: string;
 };
 
-export function Carousel({ children, className, resetKey }: CarouselProps) {
+export function Carousel({ children, className, resetKey, label }: CarouselProps) {
   const {
     activeIndex,
     carouselRef,
@@ -48,6 +49,8 @@ export function Carousel({ children, className, resetKey }: CarouselProps) {
       <div
         className={[styles.carouselContent, className].filter(Boolean).join(' ')}
         data-scrollable={hasMultipleSlides}
+        role={label ? 'group' : undefined}
+        aria-label={label}
         ref={carouselRef}
         onScroll={hasMultipleSlides ? handleScroll : undefined}
       >

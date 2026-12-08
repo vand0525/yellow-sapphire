@@ -9,6 +9,8 @@ type ButtonProps = {
   icon?: IconName | null;
   fullWidth?: boolean;
   disabled?: boolean;
+  className?: string;
+  pressed?: boolean;
 };
 
 export function Button({
@@ -19,15 +21,18 @@ export function Button({
   icon,
   fullWidth = false,
   disabled = false,
+  className,
+  pressed,
 }: ButtonProps) {
   return (
     <button
       type="button"
-      className={`${styles.button} ${styles[variant]} ${styles[size]}${
-        fullWidth ? ` ${styles.fullWidth}` : ""
-      }`}
+      className={[styles.button, styles[variant], styles[size], fullWidth && styles.fullWidth, className]
+        .filter(Boolean)
+        .join(" ")}
       onClick={action}
       disabled={disabled}
+      aria-pressed={pressed}
     >
       <span className={styles.label}>{label}</span>
       {icon && (
