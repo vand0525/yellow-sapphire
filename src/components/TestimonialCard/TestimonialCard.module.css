@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--space-4);
   min-inline-size: 0;
-  min-block-size: var(--testimonial-row-size);
+  min-block-size: var(--testimonial-row-size, auto);
   padding: var(--space-4) var(--space-4) var(--space-6);
   border: var(--border-width-thin) solid var(--color-outline);
   border-radius: var(--radius-sm);
@@ -27,7 +27,8 @@
   overflow-wrap: anywhere;
 }
 
-.card h2 {
+.card .title {
+  font-family: var(--font-display);
   font-size: var(--text-headline-small-size);
   line-height: var(--text-headline-small-line);
 }

@@ -1,8 +1,11 @@
+import type { IconName } from '../components/Icon/Icon'
+
 export type Service = {
   _id: string
   name: string
   slug?: string | null
   description: string
+  heroDescription?: string | null
   category: 'major' | 'minor'
   imageUrl?: string | undefined
   heroImageUrl?: string | null
@@ -16,7 +19,8 @@ export type Service = {
   whoWeHelpDescription?: string
   whoWeHelp?: {
     _key: string
-    iconUrl?: string | undefined
+    iconName?: IconName | null
+    iconUrl?: string | null
     title: string
     description?: string
   }[]

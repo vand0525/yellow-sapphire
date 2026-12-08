@@ -61,6 +61,7 @@ export async function getContent(): Promise<Content> {
         "slug": slug.current,
         description,
         category,
+        heroDescription,
         "imageUrl": image.asset->url,
         "heroImageUrl": heroImage.asset->url,
         whatWeDoDescription,
@@ -73,6 +74,11 @@ export async function getContent(): Promise<Content> {
         whoWeHelpDescription,
         whoWeHelp[]{
           _key,
+          "iconName": coalesce(iconName, select(
+            image.asset->originalFilename == "heart-beat.svg" => "heartPulse",
+            image.asset->originalFilename == "landmark.svg" => "landmark",
+            image.asset->originalFilename == "shopping-bag.svg" => "shoppingBag"
+          )),
           "iconUrl": image.asset->url,
           title,
           description,
@@ -90,6 +96,7 @@ export async function getContent(): Promise<Content> {
         "slug": slug.current,
         description,
         serviceType,
+        "serviceId": service._ref,
         clientName,
         clientTitle,
         companyName,

@@ -56,6 +56,7 @@
 }
 
 .text-content > h1 {
+  max-inline-size: var(--hero-title-measure, none);
   font-size: var(--text-headline-large-size);
   line-height: var(--text-headline-large-line);
 }
@@ -76,6 +77,7 @@
 }
 
 .hero-container[data-layout="desktop"] .text-content > p {
+  max-inline-size: var(--hero-description-measure, none);
   padding-inline-start: var(--space-4);
   border-inline-start: 2px solid currentColor;
   font-size: var(--text-title-size);

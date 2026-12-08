@@ -41,6 +41,13 @@ export const testimonials = defineType({                            // export it
             validation:(Rule) => Rule.required(),
         }),
         defineField({
+            name: 'service',
+            title: 'Related Service',
+            type: 'reference',
+            to: [{type: 'service'}],
+            description: 'Links this testimonial to a detail page even if the service is renamed.',
+        }),
+        defineField({
             name: 'serviceCategory',                                       // Service category is crutial here
             title: 'Service Category',                              
             type:'string',

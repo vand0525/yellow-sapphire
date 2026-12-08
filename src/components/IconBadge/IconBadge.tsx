@@ -7,23 +7,25 @@ type IconBadgeProps = {
   name?: IconName;
   imageUrl?: string | null;
   size?: number;
+  className?: string;
 };
 
-export function IconBadge({ name, imageUrl, size = 68 }: IconBadgeProps) {
+export function IconBadge({ name, imageUrl, size = 68, className }: IconBadgeProps) {
   const style = { '--icon-badge-size': `${size}px` } as CSSProperties;
+  const classes = [styles.badge, className].filter(Boolean).join(' ');
 
   if (imageUrl) {
     return (
-      <span className={styles.badge} style={style} aria-hidden="true">
+      <div className={classes} style={style} aria-hidden="true">
         <Image src={imageUrl} />
-      </span>
+      </div>
     );
   }
 
   if (!name) return null;
 
   return (
-    <span className={styles.badge} style={style} aria-hidden="true">
+    <span className={classes} style={style} aria-hidden="true">
       <Icon name={name} />
     </span>
   );

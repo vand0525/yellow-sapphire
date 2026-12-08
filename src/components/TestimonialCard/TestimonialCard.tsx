@@ -1,22 +1,22 @@
-import { Icon } from '../../components/Icon/Icon';
-import type { Testimonial } from '../../lib/testimonials';
+import { Icon } from '../Icon/Icon';
+import { testimonialServiceLabels, type Testimonial } from '../../lib/testimonials';
 import styles from './TestimonialCard.module.css';
 
 type Props = {
   item: Testimonial;
-  serviceLabel: string;
+  headingLevel?: 'h2' | 'h3';
 };
 
-export function TestimonialCard({ item, serviceLabel }: Props) {
-  const { name, description, clientName, clientTitle, companyName, companyLocation } = item;
+export function TestimonialCard({ item, headingLevel: Heading = 'h2' }: Props) {
+  const { name, description, serviceType, clientName, clientTitle, companyName, companyLocation } = item;
 
   return (
     <article className={styles.card}>
       <span className={styles.badge}>
         <Icon name="shieldCheck" size="sm" />
-        {serviceLabel}
+        {testimonialServiceLabels.get(serviceType) ?? serviceType}
       </span>
-      <h2>{name}</h2>
+      <Heading className={styles.title}>{name}</Heading>
       <blockquote className={styles.quote}>
         <Icon name="quote" size="sm" />
         <p>{description}</p>

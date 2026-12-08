@@ -6,18 +6,12 @@ import { Carousel } from '../../components/Carousel/Carousel';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { PageLoader } from '../../components/PageLoader/PageLoader';
 import { FULL_SCREEN_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
-import type { Testimonial } from '../../lib/testimonials';
+import { TestimonialCard } from '../../components/TestimonialCard/TestimonialCard';
+import { testimonialServiceLabels, type Testimonial } from '../../lib/testimonials';
 import { useContent } from '../../providers/ContentProvider';
-import { TestimonialCard } from './TestimonialCard';
 import styles from './TestimonialsPage.module.css';
 
-const serviceLabels = new Map([
-  ['Responsible AI Adoption', 'Responsible AI'],
-  ['AI Consulting', 'Consulting'],
-  ['Grant Writing', 'Grant Writing'],
-]);
-
-const filters = [['All', 'All'], ...serviceLabels, ['Other', 'Other']];
+const filters = [['All', 'All'], ...testimonialServiceLabels, ['Other', 'Other']];
 const cardsPerSlide = 2;
 
 function TestimonialsResults({ content, isDesktop }: {
@@ -36,7 +30,7 @@ function TestimonialsResults({ content, isDesktop }: {
 
   const filtered = content.filter(({ serviceType }) => {
     if (selectedService === 'All') return true;
-    if (selectedService === 'Other') return !serviceLabels.has(serviceType);
+    if (selectedService === 'Other') return !testimonialServiceLabels.has(serviceType);
     return serviceType === selectedService;
   });
 
@@ -96,11 +90,7 @@ function TestimonialsResults({ content, isDesktop }: {
 
   function renderCard(item: Testimonial) {
     return (
-      <TestimonialCard
-        key={item._id}
-        item={item}
-        serviceLabel={serviceLabels.get(item.serviceType) ?? item.serviceType}
-      />
+      <TestimonialCard key={item._id} item={item} />
     );
   }
 
@@ -165,7 +155,7 @@ function TestimonialsResults({ content, isDesktop }: {
             )}
             <div className={styles['filter-bar']}>
               <span className={styles['current-category']}>
-                {serviceLabels.get(selectedService) ?? selectedService}
+                {testimonialServiceLabels.get(selectedService) ?? selectedService}
               </span>
               <div className={styles['filter-trigger-wrap']} ref={filterTrigger}>
                 <IconButton

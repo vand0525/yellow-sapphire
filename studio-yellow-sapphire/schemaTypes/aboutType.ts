@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {iconOptions} from './iconOptions'
 
 export const aboutType = defineType({
   name: 'about',
@@ -93,21 +94,7 @@ export const aboutType = defineType({
               name: 'iconName',
               title: 'Built-in Icon',
               type: 'string',
-              options: {
-                list: [
-                  {title: 'Shield with checkmark', value: 'shieldCheck'},
-                  {title: 'Wrench', value: 'wrench'},
-                  {title: 'Award', value: 'award'},
-                  {title: 'Handshake', value: 'handshake'},
-                  {title: 'Lightbulb', value: 'lightbulb'},
-                  {title: 'Target', value: 'target'},
-                  {title: 'Open book', value: 'bookOpen'},
-                  {title: 'Team', value: 'users'},
-                  {title: 'Compass', value: 'compass'},
-                  {title: 'Lock', value: 'lockKeyhole'},
-                  {title: 'Growth chart', value: 'chartNoAxesCombined'},
-                ],
-              },
+              options: {list: iconOptions},
             }),
             defineField({
               name: 'image',

@@ -1,5 +1,6 @@
 // import sanity functions =======================================================================================
 import {defineField, defineType } from "sanity"                     //  defineType = define type of service
+import {iconOptions} from './iconOptions'
                                                                     //  defineField = define editable field in type
                                                                       
 
@@ -46,6 +47,13 @@ export const serviceType = defineType({                             // export it
             title: 'Service Hero Image',
             type: 'image',
             options: {hotspot: true},
+        }),
+        defineField({
+            name: 'heroDescription',
+            title: 'Service Hero Description',
+            type: 'text',
+            rows: 3,
+            description: 'Short introduction for the detail page. Leave blank to use the service description.',
         }),
         defineField({
             name: 'category',                                       // Service category is crutial here
@@ -117,10 +125,16 @@ export const serviceType = defineType({                             // export it
                 type: 'object',
                 fields: [
                     defineField({
+                        name: 'iconName',
+                        title: 'Built-in Icon',
+                        type: 'string',
+                        options: {list: iconOptions},
+                    }),
+                    defineField({
                         name: 'image',
-                        title: 'Icon',
+                        title: 'Legacy Icon Image',
                         type: 'image',
-                        options: { hotspot: true },
+                        hidden: true,
                     }),
                     defineField({
                         name: 'title',
@@ -136,9 +150,8 @@ export const serviceType = defineType({                             // export it
                     }),
                 ],
                 preview: {
-                        select: {
+                    select: {
                         title: 'title',
-                        media: 'image',
                     },
                 },
                 },

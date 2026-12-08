@@ -1,2 +1,286 @@
-.root {
+.page,
+.missing-service {
+  --space-gutter: var(--space-4);
+}
+
+.page {
+  --carousel-dot-color: var(--color-primary-container);
+  --testimonial-row-size: 356px;
+  --page-section-heading-gap: var(--space-6);
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-section);
+  padding-block: var(--space-section);
+}
+
+.description {
+  max-inline-size: 66rem;
+  margin-block-end: var(--space-6);
+  font-size: var(--text-title-large-size);
+  line-height: var(--text-title-large-line);
+  letter-spacing: normal;
+}
+
+.offerings,
+.offering,
+.card-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.offerings {
+  gap: var(--space-10);
+}
+
+.offering {
+  --offering-accent: var(--color-primary);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.offering:nth-child(3n + 2) {
+  --offering-accent: var(--color-secondary);
+}
+
+.offering:nth-child(3n + 3) {
+  --offering-accent: var(--color-tertiary);
+}
+
+.offering .offering-image {
+  --image-shimmer-color: var(--offering-accent);
+  justify-self: start;
+  max-inline-size: 400px;
+  padding: var(--space-2);
+  border: var(--border-width-thin) solid var(--offering-accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.offering-image img {
+  object-fit: contain;
+}
+
+.card-copy {
+  gap: var(--space-3);
+}
+
+.card-copy h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-small-size);
+  line-height: var(--text-headline-small-line);
+}
+
+.card-copy p {
+  max-inline-size: 88ch;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.card-grid > *,
+.sections .carousel > * {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.sections .carousel {
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-gutter) var(--space-4);
+  scroll-padding-inline: var(--space-gutter);
+  overscroll-behavior-inline: contain;
+}
+
+.audience {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--border-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-on-primary);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.audience .audience-icon > div {
+  inline-size: 60%;
+}
+
+.audience .audience-icon > svg {
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+.audience-icon img {
+  filter: brightness(0) saturate(100%);
+}
+
+.steps {
+  --step-size: var(--space-8);
+  --step-gap: var(--space-5);
+  --step-line-size: var(--space-1);
+  display: grid;
+  gap: var(--step-gap);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--step-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.step .card-copy {
+  gap: var(--space-1);
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--step-size) / 2) calc(-1 * (var(--step-gap) + var(--step-size) / 2));
+  inset-inline-start: calc((var(--step-size) - var(--step-line-size)) / 2);
+  inline-size: var(--step-line-size);
+  background-color: var(--color-primary-container);
+}
+
+.step-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--step-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-centered);
+  font-size: var(--text-label-large-size);
+  line-height: 1;
+}
+
+.related-action {
+  display: flex;
+  margin-block-start: var(--space-10);
+}
+
+.outline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-button);
+  padding-inline: var(--space-4);
+  border: var(--border-width-strong) solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  color: var(--color-secondary);
+  transition: background-color var(--transition-fast);
+}
+
+.outline-link:active {
+  background-color: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+}
+
+@media (hover: hover) {
+  .outline-link:hover {
+    background-color: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline-link {
+    transition: none;
+  }
+}
+
+.related-action .outline-link {
+  inline-size: 100%;
+}
+
+.missing-service {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+  padding-block: var(--space-section);
+}
+
+@media (min-width: 878px) {
+  .page,
+  .missing-service {
+    --space-gutter: var(--space-12);
+  }
+
+  .page {
+    --testimonial-row-size: 344px;
+    --page-section-heading-gap: var(--space-8);
+  }
+
+  .hero {
+    --hero-title-measure: 520px;
+    --hero-description-measure: 580px;
+  }
+
+  .offering {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .card-copy h3 {
+    font-size: var(--text-headline-large-size);
+    line-height: var(--text-headline-large-line);
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .related-action {
+    justify-content: flex-end;
+    margin-block-start: var(--space-8);
+  }
+
+  .related-action .outline-link {
+    inline-size: auto;
+  }
+}
+
+@media (min-width: 1274px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .process-description {
+    margin-block-end: var(--space-12);
+  }
+
+  .steps:not(:has(> :nth-child(6))) {
+    --step-size: var(--space-12);
+    --step-gap: var(--space-4);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .steps:not(:has(> :nth-child(6))) .step {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .steps:not(:has(> :nth-child(6))) .card-copy {
+    gap: var(--space-4);
+  }
+
+  .steps:not(:has(> :nth-child(6))) .step:not(:last-child)::after {
+    inset-block: calc((var(--step-size) - var(--step-line-size)) / 2) auto;
+    inset-inline-start: 50%;
+    inline-size: calc(100% + var(--step-gap));
+    block-size: var(--step-line-size);
+  }
 }

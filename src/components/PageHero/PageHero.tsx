@@ -8,9 +8,10 @@ type PageHeroProps = {
   description: string;
   imageUrl?: string | null;
   isDesktop: boolean;
+  className?: string;
 };
 
-function PageHeroContent({ title, description, imageUrl, isDesktop }: PageHeroProps) {
+function PageHeroContent({ title, description, imageUrl, isDesktop, className }: PageHeroProps) {
   const [imageStatus, setImageStatus] = useState<"loading" | "loaded" | "error">(() =>
     imageUrl && loadedImageUrls.has(imageUrl) ? "loaded" : "loading"
   );
@@ -19,7 +20,7 @@ function PageHeroContent({ title, description, imageUrl, isDesktop }: PageHeroPr
 
   return (
     <header
-      className={styles["hero-container"]}
+      className={[styles["hero-container"], className].filter(Boolean).join(" ")}
       data-has-image={hasImage}
       data-image-loading={isImageLoading}
       data-layout={isDesktop ? "desktop" : "mobile"}
