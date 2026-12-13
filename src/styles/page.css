@@ -5,6 +5,7 @@ body {
 .page-shell {
   margin-inline: auto;
   min-height: 100vh;
+  min-height: 100lvh;
   display: flex;
   flex-direction: column;
   background-color: var(--color-background);
@@ -74,5 +75,15 @@ html:has([data-mobile-nav-open]) {
 @media (width < 878px) {
   .page-main {
     padding-top: 92px;
+  }
+
+  html[data-page="home"],
+  html[data-page="home"] body {
+    background-color: color-mix(in srgb, #a6d5e6 50%, var(--color-background));
+  }
+
+  html[data-page="site"],
+  html[data-page="site"] body {
+    background-color: var(--color-on-primary);
   }
 }

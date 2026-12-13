@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useBooking } from "../../providers/BookingProvider";
 import { Logo } from "../../components/Logo/Logo";
 import { IconButton } from "../IconButton/IconButton";
@@ -31,11 +31,16 @@ function NavigationItem({ to, label, onClick }: NavigationItemProps) {
   );
 }
 
+const HIDE_AFTER_PX = 56;
+const SHOW_AFTER_PX = 40;
+
 export function HeaderMobile() {
   const { openBooking } = useBooking();
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const persistHeader = pathname === "/";
 
   function toggleMenu() {
     setIsOpen((open) => !open);
@@ -53,27 +58,60 @@ export function HeaderMobile() {
   }
 
   useEffect(() => {
+    setIsHeaderHidden(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (persistHeader) return;
+
     let previousScroll = window.scrollY;
+    let accumulated = 0;
 
     function handleScroll() {
       const currentScroll = window.scrollY;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
       const headerHeight = headerRef.current?.offsetHeight ?? 0;
+
+      if (currentScroll < 0 || currentScroll > maxScroll) {
+        previousScroll = Math.min(Math.max(currentScroll, 0), maxScroll);
+        accumulated = 0;
+        return;
+      }
 
       if (currentScroll <= headerHeight) {
         setIsHeaderHidden(false);
-      } else if (currentScroll !== previousScroll) {
-        setIsHeaderHidden(currentScroll > previousScroll);
+        accumulated = 0;
+        previousScroll = currentScroll;
+        return;
       }
 
+      const delta = currentScroll - previousScroll;
       previousScroll = currentScroll;
+      if (delta === 0) return;
+
+      if ((delta > 0 && accumulated < 0) || (delta < 0 && accumulated > 0)) {
+        accumulated = 0;
+      }
+      accumulated += delta;
+
+      if (accumulated >= HIDE_AFTER_PX) {
+        setIsHeaderHidden(true);
+        accumulated = 0;
+      } else if (accumulated <= -SHOW_AFTER_PX) {
+        setIsHeaderHidden(false);
+        accumulated = 0;
+      }
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [persistHeader]);
 
   const headerClassName =
-    isHeaderHidden && !isOpen
+    isHeaderHidden && !isOpen && !persistHeader
       ? `${styles["header-container"]} ${styles["header-hidden"]}`
       : styles["header-container"];
 

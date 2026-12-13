@@ -30,6 +30,13 @@ export function AppLayout() {
   }, [pathname]);
 
   useEffect(() => {
+    document.documentElement.dataset.page = pathname === '/' ? 'home' : 'site';
+    return () => {
+      delete document.documentElement.dataset.page;
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     if (!isDesktop) return;
 
     const header = pageShell.current?.querySelector('header');
