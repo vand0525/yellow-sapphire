@@ -10,12 +10,14 @@ import type { Booking } from '../lib/booking';
 import { getContent } from '../lib/content';
 import type { Home } from '../lib/home';
 import type { Service } from '../lib/services';
+import { defaultSite, type Site } from '../lib/site';
 import type { Testimonial } from '../lib/testimonials';
 
 type ContentContextValue = {
   home: Home | null;
   about: About | null;
   booking: Booking | null;
+  site: Site;
   services: Service[];
   testimonials: Testimonial[];
   loading: boolean;
@@ -32,6 +34,7 @@ export function ContentProvider({ children }: ContentProviderProps) {
   const [home, setHome] = useState<Home | null>(null);
   const [about, setAbout] = useState<About | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
+  const [site, setSite] = useState<Site>(defaultSite);
   const [services, setServices] = useState<Service[]>([]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
@@ -45,6 +48,7 @@ export function ContentProvider({ children }: ContentProviderProps) {
         setHome(content.home);
         setAbout(content.about);
         setBooking(content.booking);
+        setSite(content.site ?? defaultSite);
         setServices(content.services ?? []);
         setTestimonials(content.testimonials ?? []);
       } catch (loadError) {
@@ -62,6 +66,7 @@ export function ContentProvider({ children }: ContentProviderProps) {
     home,
     about,
     booking,
+    site,
     services,
     testimonials,
     loading,

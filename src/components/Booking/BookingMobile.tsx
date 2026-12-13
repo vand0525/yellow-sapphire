@@ -94,10 +94,10 @@ export function BookingMobile({ content, status, close }: BookingMobileProps) {
 
       {content ? (
         <>
-          {content.steps.length > 0 && (
+          {(content.steps ?? []).length > 0 && (
             <div className={styles.steps}>
               <Carousel className={styles.track}>
-                {content.steps.map((step, index) => (
+                {(content.steps ?? []).map((step, index) => (
                   <article className={styles.step} key={step._key}>
                     <div className={styles.illustration}>
                       <span className={styles.number} aria-hidden="true">

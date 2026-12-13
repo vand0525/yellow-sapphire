@@ -68,7 +68,7 @@ export function BookingDesktop({ content, status, close }: BookingDesktopProps) 
       {content ? (
         <>
           <ol className={styles.steps}>
-            {content.steps.map((step, index) => (
+            {(content.steps ?? []).map((step, index) => (
               <li className={styles.step} key={step._key}>
                 <div className={styles.illustration}>
                   <span className={styles.number} aria-hidden="true">

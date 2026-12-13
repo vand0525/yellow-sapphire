@@ -1,12 +1,12 @@
 export type Booking = {
-  steps: {
+  steps?: {
     _key: string
     title: string
-    description: string
+    description?: string | null
     imageUrl?: string | null
-  }[]
-  closingTitle: string
-  closingDescription: string
+  }[] | null
+  closingTitle?: string | null
+  closingDescription?: string | null
   schedulingUrl?: string | null
   closingNote?: string | null
 }

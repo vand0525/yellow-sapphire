@@ -3,6 +3,7 @@ import { OtherServiceCard } from './OtherServiceCard';
 import styles from './ServicesMobile.module.css'
 import { useNavigate } from 'react-router-dom'
 import type { Service} from '../../lib/services';
+import type { Site } from '../../lib/site';
 import { Carousel } from '../../components/Carousel/Carousel'
 import { Image } from '../../components/Image/Image'
 import { Button } from '../../components/Button/Button'
@@ -10,9 +11,10 @@ import { Button } from '../../components/Button/Button'
 
 type Props = {
   content: Service[];
+  site: Site;
 }
 
-export function ServicesMobile({content} : Props) {
+export function ServicesMobile({content, site} : Props) {
   const navigate = useNavigate();
 
   const otherServices = content.filter((service) => service.category === 'minor');
@@ -21,36 +23,40 @@ export function ServicesMobile({content} : Props) {
     <main className={styles['services-page']}>
       
       {/* SERVICE INTRO ======================================================================================================================= */}
-      <header className={`page-container ${styles['services-intro']}`}>
-        <h1>Our Services</h1>
-        <p>Our core services focus on helping organizations embrace new opportunities, overcome challenges, and achieve meaningful results.</p>
-      </header>
+      {(site.servicesHeadline?.trim() || site.servicesIntroduction?.trim()) && (
+        <header className={`page-container ${styles['services-intro']}`}>
+          {site.servicesHeadline?.trim() && <h1>{site.servicesHeadline}</h1>}
+          {site.servicesIntroduction?.trim() && <p>{site.servicesIntroduction}</p>}
+        </header>
+      )}
 
       {/* SERVICES GRID ======================================================================================================================= */}
       {/* Major Services ---------------------------------------------------------------------------------------*/} 
       <section className={styles['major-services-grid']}>
         {content
           .filter((service) => service.category === 'major')                // Filter out minor services
-          .map((service, index) =>                                          // map major services then render
+          .map((service, index) => {                                         // map major services then render
+            const tone = index % 3;
+            return (
             <article
               className={`
                 ${styles['major-service-card']} 
-                ${styles[`major-service-card-${index}`]}
+                ${styles[`major-service-card-${tone}`]}
               `}
               key={service._id}>
 
                 <div 
                   className={`
                     ${styles['service-image-div']} 
-                    ${styles[`service-image-div-${index}`]}
+                    ${styles[`service-image-div-${tone}`]}
                   `}
                 >
                   <span 
                     className={`
                       ${styles['major-service-number']} 
-                      ${styles[`major-service-number-${index}`]}
+                      ${styles[`major-service-number-${tone}`]}
                     `}
-                  >0{index+1}
+                  >{String(index + 1).padStart(2, '0')}
                   </span>
 
                   <Image
@@ -79,7 +85,8 @@ export function ServicesMobile({content} : Props) {
 
 
             </article>
-          )}
+            );
+          })}
       </section>
 
 

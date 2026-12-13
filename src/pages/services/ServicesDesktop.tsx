@@ -4,15 +4,17 @@ import { OtherServiceCard } from './OtherServiceCard';
 import styles from './ServicesDesktop.module.css'                   
 import { Link } from 'react-router-dom'
 import type { Service} from '../../lib/services';
+import type { Site } from '../../lib/site';
 import { Image } from '../../components/Image/Image'
 import { Icon } from '../../components/Icon/Icon'
 
 
 type Props = {
   content: Service[];
+  site: Site;
 }
 
-export function ServicesDesktop({content} : Props) {
+export function ServicesDesktop({content, site} : Props) {
   const isWide = useMediaQuery(FULL_SCREEN_QUERY);
   
 
@@ -22,10 +24,12 @@ export function ServicesDesktop({content} : Props) {
     <main className={styles['services-page']}>
       
       {/* SERVICE INTRO ======================================================================================================================= */}
-      <header className={`page-container ${styles['services-intro']}`}>
-        <h1>Our Services</h1>
-        <p>Our core services focus on helping organizations embrace new opportunities, overcome challenges, and achieve meaningful results.</p>
-      </header>
+      {(site.servicesHeadline?.trim() || site.servicesIntroduction?.trim()) && (
+        <header className={`page-container ${styles['services-intro']}`}>
+          {site.servicesHeadline?.trim() && <h1>{site.servicesHeadline}</h1>}
+          {site.servicesIntroduction?.trim() && <p>{site.servicesIntroduction}</p>}
+        </header>
+      )}
 
       {/* SERVICES GRID ======================================================================================================================= */}
       {/* Major Services ---------------------------------------------------------------------------------------*/} 
@@ -33,19 +37,20 @@ export function ServicesDesktop({content} : Props) {
         {content
           .filter((service) => service.category === 'major')                // Filter out minor services
           .map((service, index) => {
+              const tone = index % 3;
               const cardContent = <>
                 <span 
                   className={`
                     ${styles['major-service-number']} 
-                    ${styles[`major-service-number-${index}`]}
+                    ${styles[`major-service-number-${tone}`]}
                   `}
-                >0{index+1}
+                >{String(index + 1).padStart(2, '0')}
                 </span>
 
                 <Image
                   className={`
                     ${styles['major-service-image']} 
-                    ${styles[`major-service-image-${index}`]}
+                    ${styles[`major-service-image-${tone}`]}
                   `}
                   src={service.imageUrl}
                   alt={service.name}

@@ -5,6 +5,7 @@ import { AboutPage } from '../pages/about/AboutPage';
 import { ServicesPage } from '../pages/services/ServicesPage';
 import { ServiceDetailPage } from '../pages/service-detail/ServiceDetailPage';
 import { TestimonialsPage } from '../pages/testimonials/TestimonialsPage';
+import { NotFoundPage } from '../pages/not-found/NotFoundPage';
 
 export const router = createBrowserRouter(
   [
@@ -17,6 +18,7 @@ export const router = createBrowserRouter(
         { path: 'services', element: <ServicesPage /> },
         { path: 'services/:slug', element: <ServiceDetailPage /> },
         { path: 'testimonials', element: <TestimonialsPage /> },
+        { path: '*', element: <NotFoundPage /> },
       ],
     },
   ],

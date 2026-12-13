@@ -4,21 +4,21 @@ export type About = {
   headline: string
   description: string
   heroImageUrl?: string | null
-  founder: {
-    name: string
-    roles: string[]
-    biography: string
+  founder?: {
+    name?: string | null
+    roles?: string[] | null
+    biography?: string | null
     portraitUrl?: string | null
     signatureUrl?: string | null
-  }
-  storyTitle: string
-  story: string
+  } | null
+  storyTitle?: string | null
+  story?: string | null
   storyImageUrl?: string | null
-  values: {
+  values?: {
     _key: string
     title: string
-    description: string
+    description?: string | null
     iconName?: IconName | null
     imageUrl?: string | null
-  }[]
+  }[] | null
 }

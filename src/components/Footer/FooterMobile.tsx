@@ -1,24 +1,29 @@
 import { useBooking } from "../../providers/BookingProvider";
+import { useContent } from "../../providers/ContentProvider";
 import { Button } from "../Button/Button";
 import { Logo } from "../Logo/Logo";
 import styles from "./FooterMobile.module.css";
 
 export function FooterMobile() {
   const { openBooking } = useBooking();
+  const { site } = useContent();
+  const headline = site.footerHeadline?.trim();
+  const introduction = site.footerIntroduction?.trim();
 
   return (
     <footer>
       <section className={styles["footer-booking-section"]}>
         <div className={`page-container ${styles["footer-booking-row"]}`}>
-          <div className={styles["footer-booking-copy"]}>
-            <h2 className={styles["footer-booking-title"]}>
-              Let's Discuss Your Next Steps.
-            </h2>
-            <p className={styles["footer-booking-description"]}>
-              Choose a time that works for you through Google Workspace and
-              receive an automatic calendar invitation.
-            </p>
-          </div>
+          {(headline || introduction) && (
+            <div className={styles["footer-booking-copy"]}>
+              {headline && (
+                <h2 className={styles["footer-booking-title"]}>{headline}</h2>
+              )}
+              {introduction && (
+                <p className={styles["footer-booking-description"]}>{introduction}</p>
+              )}
+            </div>
+          )}
 
           <Button
             variant="primary"

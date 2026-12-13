@@ -3,12 +3,14 @@ import type {About} from './about'
 import type {Booking} from './booking'
 import type {Home} from './home'
 import type {Service} from './services'
+import type {Site} from './site'
 import type {Testimonial} from './testimonials'
 
 export type Content = {
   home: Home | null
   about: About | null
   booking: Booking | null
+  site: Site | null
   services: Service[]
   testimonials: Testimonial[]
 }
@@ -42,6 +44,14 @@ export async function getContent(): Promise<Content> {
           iconName,
           "imageUrl": image.asset->url,
         },
+      },
+      "site": *[_id == "site"][0]{
+        servicesHeadline,
+        servicesIntroduction,
+        testimonialsHeadline,
+        testimonialsIntroduction,
+        footerHeadline,
+        footerIntroduction,
       },
       "booking": *[_id == "booking"][0]{
         steps[]{

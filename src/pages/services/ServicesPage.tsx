@@ -7,7 +7,7 @@ import { ServicesMobile } from './ServicesMobile';
 
 export function ServicesPage() {
   const { isDesktop } = useOutletContext<PageContext>();
-  const { services, loading, error } = useContent();
+  const { services, site, loading, error } = useContent();
 
   if (loading) {
     return <PageLoader />;
@@ -18,8 +18,8 @@ export function ServicesPage() {
   }
 
   return isDesktop ? (
-    <ServicesDesktop content={services} />
+    <ServicesDesktop content={services} site={site} />
   ) : (
-    <ServicesMobile content={services} />
+    <ServicesMobile content={services} site={site} />
   );
 }

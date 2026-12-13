@@ -7,6 +7,7 @@ import { IconButton } from '../../components/IconButton/IconButton';
 import { PageLoader } from '../../components/PageLoader/PageLoader';
 import { FULL_SCREEN_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { TestimonialCard } from '../../components/TestimonialCard/TestimonialCard';
+import type { Site } from '../../lib/site';
 import { testimonialServiceLabels, type Testimonial } from '../../lib/testimonials';
 import { useContent } from '../../providers/ContentProvider';
 import styles from './TestimonialsPage.module.css';
@@ -14,8 +15,9 @@ import styles from './TestimonialsPage.module.css';
 const filters = [['All', 'All'], ...testimonialServiceLabels, ['Other', 'Other']];
 const cardsPerSlide = 2;
 
-function TestimonialsResults({ content, isDesktop }: {
+function TestimonialsResults({ content, site, isDesktop }: {
   content: Testimonial[];
+  site: Site;
   isDesktop: boolean;
 }) {
   const isWide = useMediaQuery(FULL_SCREEN_QUERY);
@@ -105,14 +107,12 @@ function TestimonialsResults({ content, isDesktop }: {
 
   return (
     <main className={styles.page}>
-      <header className={`page-container ${styles.intro}`}>
-        <h1>What Our Clients Say</h1>
-        <p>
-          Discover how we’ve helped businesses navigate challenges, explore new
-          opportunities, and achieve their goals through practical guidance and
-          collaboration.
-        </p>
-      </header>
+      {(site.testimonialsHeadline?.trim() || site.testimonialsIntroduction?.trim()) && (
+        <header className={`page-container ${styles.intro}`}>
+          {site.testimonialsHeadline?.trim() && <h1>{site.testimonialsHeadline}</h1>}
+          {site.testimonialsIntroduction?.trim() && <p>{site.testimonialsIntroduction}</p>}
+        </header>
+      )}
 
       <div
         className={`page-container ${styles.filters}`}
@@ -287,10 +287,10 @@ function TestimonialsResults({ content, isDesktop }: {
 
 export function TestimonialsPage() {
   const { isDesktop } = useOutletContext<PageContext>();
-  const { testimonials, loading, error } = useContent();
+  const { testimonials, site, loading, error } = useContent();
 
   if (loading) return <PageLoader />;
   if (error) return <p role="alert">{error}</p>;
 
-  return <TestimonialsResults content={testimonials} isDesktop={isDesktop} />;
+  return <TestimonialsResults content={testimonials} site={site} isDesktop={isDesktop} />;
 }

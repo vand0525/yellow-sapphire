@@ -9,6 +9,7 @@ export const homeType = defineType({
       name: 'headline',
       title: 'Headline',
       type: 'string',
+      description: 'Main heading on the home page.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -16,6 +17,7 @@ export const homeType = defineType({
       title: 'Description',
       type: 'text',
       rows: 4,
+      description: 'Introduction under the home page heading.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -23,6 +25,7 @@ export const homeType = defineType({
       title: 'Hero Image',
       type: 'image',
       options: {hotspot: true},
+      description: 'Image beside the home page introduction. Leave blank to show a placeholder.',
     }),
   ],
   preview: {
